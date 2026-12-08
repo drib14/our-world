@@ -1,0 +1,395 @@
+:root {
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Warm Morning Sky */
+  --sky-top: #dcecf2;
+  --sky-mid: #eff4eb;
+  --sky-bottom: #fbf2e1;
+  --sun-core: #fff8d6;
+  --sun-mid: #f7c948;
+  --sun-glow: rgba(247, 201, 72, 0.42);
+
+  --ink: #243022;
+  --ink-muted: rgba(36, 48, 34, 0.7);
+  --btn-bg: rgba(255, 252, 246, 0.85);
+  --btn-bg-hover: #fffdf8;
+  --btn-border: rgba(36, 48, 34, 0.14);
+  --btn-shadow: 0 2px 10px rgba(36, 48, 34, 0.06);
+}
+
+.garden-app[data-mood='night'] {
+  --sky-top: #101729;
+  --sky-mid: #1d263d;
+  --sky-bottom: #2c3750;
+  --sun-core: #f8fafc;
+  --sun-mid: #cbd5e1;
+  --sun-glow: rgba(226, 232, 240, 0.32);
+
+  --ink: #f2f4f8;
+  --ink-muted: rgba(242, 244, 248, 0.72);
+  --btn-bg: rgba(24, 33, 54, 0.78);
+  --btn-bg-hover: rgba(33, 45, 72, 0.92);
+  --btn-border: rgba(226, 232, 240, 0.18);
+  --btn-shadow: 0 4px 16px rgba(4, 8, 18, 0.32);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.garden-app {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(14px, 2.5vh, 24px) clamp(16px, 3vw, 32px);
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 54%, var(--sky-bottom) 100%);
+  transition: background 0.9s ease, color 0.5s ease;
+  overflow: hidden;
+}
+
+.sky-backdrop,
+.three-layer,
+.fx-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sky-backdrop {
+  z-index: 0;
+}
+
+.sky-stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 18%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.2px 1.2px at 29% 12%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.6px 1.6px at 44% 25%, rgba(254, 240, 138, 0.72), transparent),
+    radial-gradient(1.2px 1.2px at 58% 11%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 73% 21%, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1.2px 1.2px at 87% 15%, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(1.3px 1.3px at 9% 36%, rgba(255, 255, 255, 0.55), transparent);
+}
+
+.garden-app[data-mood='night'] .sky-stars {
+  opacity: 1;
+}
+
+.sunbeam-wash {
+  position: absolute;
+  inset: -10%;
+  background: radial-gradient(
+    circle at var(--sun-x, 78%) var(--sun-y, 18%),
+    var(--sun-glow) 0%,
+    rgba(255, 232, 163, 0.12) 28%,
+    transparent 58%
+  );
+  transition: opacity 0.5s ease;
+  opacity: 0.8;
+}
+
+.garden-app.is-sun-boosted .sunbeam-wash {
+  opacity: 1;
+}
+
+.three-layer {
+  z-index: 1;
+  opacity: 0.85;
+}
+
+.fx-canvas {
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+}
+
+/* Draggable Sun / Moon */
+.celestial-orb {
+  position: absolute;
+  left: var(--sun-x, 78%);
+  top: var(--sun-y, 18%);
+  transform: translate(-50%, -50%);
+  width: clamp(50px, 6.5vw, 68px);
+  height: clamp(50px, 6.5vw, 68px);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: grab;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+}
+
+.celestial-orb:active {
+  cursor: grabbing;
+}
+
+.orb-halo {
+  position: absolute;
+  inset: -40%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--sun-glow) 0%, transparent 70%);
+  transition: transform 0.4s ease;
+}
+
+.orb-core {
+  position: relative;
+  width: 68%;
+  height: 68%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--sun-core), var(--sun-mid));
+  box-shadow: 0 0 24px var(--sun-glow);
+  transition: background 0.7s ease, box-shadow 0.7s ease;
+}
+
+.garden-app.is-sun-boosted .orb-halo {
+  transform: scale(1.4);
+}
+
+/* Minimal Top Bar */
+.top-bar {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.back-link,
+.mood-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--ink);
+  box-shadow: var(--btn-shadow);
+  border-radius: 999px;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.back-link {
+  padding: 7px 14px 7px 11px;
+}
+
+.mood-toggle {
+  width: 36px;
+  height: 36px;
+  justify-content: center;
+  padding: 0;
+}
+
+.back-link:hover,
+.mood-toggle:hover {
+  background: var(--btn-bg-hover);
+  transform: translateY(-1px);
+}
+
+.back-link svg,
+.mood-toggle svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Center Botanical Stage */
+.garden-stage {
+  position: relative;
+  z-index: 4;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+}
+
+.sunflower-3d-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.2s ease-out;
+}
+
+.sunflower-svg {
+  height: min(72dvh, 660px);
+  width: auto;
+  max-width: min(94vw, 540px);
+  overflow: visible;
+  filter: drop-shadow(0 16px 28px rgba(30, 38, 22, 0.12));
+}
+
+#head-group {
+  cursor: pointer;
+}
+
+#soil-hydration-overlay {
+  transition: opacity 0.6s ease;
+}
+
+/* Click-the-Seed Prompt */
+.seed-prompt {
+  cursor: pointer;
+  transition: opacity 0.45s ease;
+}
+
+.seed-prompt.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.seed-prompt-label {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  fill: var(--ink);
+  transition: fill 0.4s ease;
+}
+
+.seed-prompt-arrow {
+  stroke: var(--ink);
+  opacity: 0.72;
+  animation: arrowBob 1.9s ease-in-out infinite;
+  transition: stroke 0.4s ease;
+}
+
+.seed-pulse-ring {
+  fill: none;
+  stroke: rgba(254, 240, 138, 0.85);
+  stroke-width: 2;
+  transform-origin: 300px 616px;
+  animation: seedPulse 2.1s ease-out infinite;
+}
+
+@keyframes seedPulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.85;
+  }
+  75%,
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@keyframes arrowBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* Simple Bottom Actions */
+.garden-actions {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.garden-actions.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--ink);
+  box-shadow: var(--btn-shadow);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 9px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.14s ease;
+}
+
+.action-btn:hover {
+  background: var(--btn-bg-hover);
+  transform: translateY(-1px);
+}
+
+.action-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.action-btn svg {
+  width: 16px;
+  height: 16px;
+  opacity: 0.82;
+}
+
+button:focus-visible,
+a:focus-visible,
+.seed-prompt:focus-visible {
+  outline: 2px solid #d99b26;
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .sunflower-svg {
+    height: min(68dvh, 520px);
+  }
+
+  .action-btn {
+    font-size: 0.84rem;
+    padding: 8px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

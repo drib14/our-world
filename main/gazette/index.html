@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Daily Gazette</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="gazette-page">
+    <!-- Quiet Top Navigation -->
+    <header class="top-bar">
+      <a href="../../index.html" class="top-btn">
+        <i data-lucide="arrow-left" aria-hidden="true"></i>
+        <span>Back</span>
+      </a>
+    </header>
+
+    <!-- Main Broadsheet Newspaper -->
+    <article class="broadsheet" aria-label="The Daily Gazette newspaper">
+      <!-- Masthead -->
+      <header class="masthead">
+        <div class="masthead-ears">
+          <span class="ear-box">DAILY EDITION</span>
+          <h1 class="masthead-title">The Daily Gazette</h1>
+          <span class="ear-box">PRICE: ONE SMILE</span>
+        </div>
+
+        <div class="dateline">
+          <span id="edition-issue">VOL. I · NO. 01</span>
+          <span class="dateline-date" id="edition-date">MORNING EDITION</span>
+          <span>PUBLISHED FOR SHIEN</span>
+        </div>
+      </header>
+
+      <!-- Main Banner Headline -->
+      <section class="lead-banner">
+        <p class="kicker">FRONT PAGE EXCLUSIVE</p>
+        <h2 class="main-headline">The World's Cutest Girl Exists.</h2>
+        <p class="deck" id="edition-deck"></p>
+      </section>
+
+      <!-- Editorial Columns -->
+      <div class="columns">
+        <!-- Left Column: Featured Article -->
+        <section class="article-column" aria-labelledby="article-heading">
+          <p class="section-tag">FEATURED REPORT</p>
+          <h3 class="article-title" id="article-heading"></h3>
+          <p class="byline">By Drib · Senior Admirer</p>
+
+          <div class="article-body" id="article-body"></div>
+        </section>
+
+        <!-- Right Column: Weather + Special Announcement -->
+        <aside class="sidebar-column">
+          <!-- Weather Forecast -->
+          <section class="news-box weather-box" aria-labelledby="weather-heading">
+            <h3 class="box-heading" id="weather-heading">Daily Weather Forecast</h3>
+            <div class="weather-hero">
+              <svg class="weather-art" viewBox="0 0 64 56" width="54" height="48" aria-hidden="true">
+                <circle cx="24" cy="22" r="10" fill="#e6a932" />
+                <g stroke="#e6a932" stroke-width="2" stroke-linecap="round">
+                  <line x1="24" y1="6" x2="24" y2="9" />
+                  <line x1="24" y1="35" x2="24" y2="38" />
+                  <line x1="8" y1="22" x2="11" y2="22" />
+                  <line x1="37" y1="22" x2="40" y2="22" />
+                  <line x1="12.5" y1="10.5" x2="14.8" y2="12.8" />
+                  <line x1="33.2" y1="31.2" x2="35.5" y2="33.5" />
+                  <line x1="35.5" y1="10.5" x2="33.2" y2="12.8" />
+                </g>
+                <path
+                  d="M 24 41 C 17 41 13 37 13 32 C 13 27.5 16.5 24 21 24 C 22.8 19.5 27.3 17 32 17 C 38.2 17 43 21.5 43.5 27.3 C 47.2 28 50 31 50 34.8 C 50 38.8 46.8 41 42.5 41 Z"
+                  fill="#faf6ec"
+                  stroke="#3b352e"
+                  stroke-width="1.6"
+                />
+                <path
+                  d="M 32 45.5 C 32 45.5 27 42.2 27 39.2 C 27 37.5 28.4 36.4 29.8 36.4 C 30.8 36.4 31.6 37 32 37.8 C 32.4 37 33.2 36.4 34.2 36.4 C 35.6 36.4 37 37.5 37 39.2 C 37 42.2 32 45.5 32 45.5 Z"
+                  fill="#b84a39"
+                />
+              </svg>
+              <div>
+                <p class="forecast-main">100% chance of hugs.</p>
+                <p class="forecast-sub" id="weather-note"></p>
+              </div>
+            </div>
+            <dl class="weather-details">
+              <div>
+                <dt>Warmth</dt>
+                <dd id="weather-warmth">Steady &amp; endless</dd>
+              </div>
+              <div>
+                <dt>Outlook</dt>
+                <dd id="weather-outlook">Extra cuddles tonight</dd>
+              </div>
+            </dl>
+          </section>
+
+          <!-- Today's Special Announcement -->
+          <section class="news-box announcement-box" aria-labelledby="announcement-heading">
+            <div class="announcement-stamp">SPECIAL NOTICE</div>
+            <h3 class="box-heading" id="announcement-heading">Today’s Special Announcement</h3>
+            <p class="announcement-text" id="announcement-text"></p>
+            <p class="announcement-signoff">— Drib</p>
+          </section>
+        </aside>
+      </div>
+
+      <!-- Subtle Colophon Footer -->
+      <footer class="broadsheet-footer">
+        <span>Updated automatically every morning</span>
+        <span>·</span>
+        <span>Printed for Shien</span>
+      </footer>
+    </article>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
