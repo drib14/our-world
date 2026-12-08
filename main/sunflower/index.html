@@ -15,9 +15,10 @@
     href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
+  <link rel="stylesheet" href="../shared/base.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body data-page="sunflower">
   <main class="garden-app" id="garden-app" data-mood="day">
     <!-- Sky & Atmosphere -->
     <div class="sky-backdrop" aria-hidden="true">
@@ -45,10 +46,7 @@
 
     <!-- Minimal Top Bar -->
     <header class="top-bar">
-      <a href="../../index.html" class="back-link">
-        <i data-lucide="arrow-left" aria-hidden="true"></i>
-        <span>Back</span>
-      </a>
+      <div id="ourworld-nav" class="ourworld-nav"></div>
 
       <button
         type="button"
@@ -316,6 +314,7 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="../shared/nav.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

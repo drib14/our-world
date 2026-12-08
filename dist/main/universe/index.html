@@ -15,28 +15,26 @@
     href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
+  <link rel="stylesheet" href="../shared/base.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body data-page="universe">
   <main class="universe-page">
     <div class="three-sky" id="three-sky" aria-hidden="true"></div>
     <canvas class="sky-fx" id="sky-fx" aria-hidden="true"></canvas>
 
     <header class="top-bar">
-      <a href="../../index.html" class="top-btn">
-        <i data-lucide="arrow-left" aria-hidden="true"></i>
-        <span>Back</span>
-      </a>
+      <div id="ourworld-nav" class="ourworld-nav"></div>
 
       <div class="top-actions">
-        <button type="button" class="top-btn" id="new-sky-btn">
+        <button type="button" class="top-btn" id="new-sky-btn" aria-label="Generate a new sky">
           <i data-lucide="refresh-cw" aria-hidden="true"></i>
-          <span>New sky</span>
+          <span class="btn-text">New sky</span>
         </button>
 
-        <button type="button" class="top-btn" id="shooting-star-btn">
+        <button type="button" class="top-btn" id="shooting-star-btn" aria-label="Send a shooting star">
           <i data-lucide="sparkles" aria-hidden="true"></i>
-          <span>Shooting star</span>
+          <span class="btn-text">Shooting star</span>
         </button>
       </div>
     </header>
@@ -88,6 +86,7 @@
   <script src="https://cdn.jsdelivr.net/npm/rita/dist/rita.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/chance/chance.min.js" defer></script>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="../shared/nav.js" defer></script>
   <script src="../shared/generator.js" defer></script>
   <script src="script.js" defer></script>
 </body>

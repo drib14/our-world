@@ -43,32 +43,6 @@ body {
   margin-bottom: 10px;
 }
 
-.top-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(36, 30, 24, 0.15);
-  background: rgba(255, 253, 248, 0.88);
-  color: var(--ink);
-  text-decoration: none;
-  font-size: 0.86rem;
-  font-weight: 500;
-  transition: background 0.18s ease, transform 0.14s ease;
-}
-
-.top-btn:hover {
-  background: #ffffff;
-  transform: translateY(-1px);
-}
-
-.top-btn svg {
-  width: 15px;
-  height: 15px;
-}
-
 .fortune-stage {
   flex: 1;
   display: flex;

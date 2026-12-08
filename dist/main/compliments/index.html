@@ -15,15 +15,13 @@
     href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
+  <link rel="stylesheet" href="../shared/base.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body data-page="compliments">
   <main class="machine-page">
     <header class="top-bar">
-      <a href="../../index.html" class="top-btn">
-        <i data-lucide="arrow-left" aria-hidden="true"></i>
-        <span>Back</span>
-      </a>
+      <div id="ourworld-nav" class="ourworld-nav"></div>
     </header>
 
     <section class="machine-stage">
@@ -68,6 +66,7 @@
   <script src="https://cdn.jsdelivr.net/npm/rita/dist/rita.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/chance/chance.min.js" defer></script>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="../shared/nav.js" defer></script>
   <script src="../shared/generator.js" defer></script>
   <script src="script.js" defer></script>
 </body>

@@ -43,37 +43,11 @@ body {
   margin-bottom: 16px;
 }
 
-.top-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(36, 31, 26, 0.15);
-  background: rgba(255, 253, 248, 0.88);
-  color: var(--ink);
-  text-decoration: none;
-  font-size: 0.86rem;
-  font-weight: 500;
-  transition: background 0.18s ease, transform 0.14s ease;
-}
-
-.top-btn:hover {
-  background: #ffffff;
-  transform: translateY(-1px);
-}
-
-.top-btn svg {
-  width: 15px;
-  height: 15px;
-}
-
 .date-layout {
   flex: 1;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 12px;
   align-items: center;
 }
 
@@ -84,7 +58,7 @@ body {
 
 .wheel-stage {
   position: relative;
-  width: min(290px, 82vw);
+  width: 118px;
   aspect-ratio: 1;
   display: grid;
   place-items: center;
@@ -92,14 +66,14 @@ body {
 
 .wheel-pointer {
   position: absolute;
-  top: -10px;
+  top: -7px;
   left: 50%;
   transform: translateX(-50%);
   width: 0;
   height: 0;
-  border-left: 11px solid transparent;
-  border-right: 11px solid transparent;
-  border-top: 20px solid var(--accent);
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 14px solid var(--accent);
   z-index: 3;
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.15));
 }
@@ -113,14 +87,14 @@ body {
 
 .wheel-hub {
   position: absolute;
-  width: 68px;
-  height: 68px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  border: 3px solid var(--ink);
+  border: 2px solid var(--ink);
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: 0.96rem;
+  font-size: 0.75rem;
   font-weight: 500;
   cursor: pointer;
   z-index: 2;
@@ -137,11 +111,11 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 22px 20px;
+  padding: 16px 14px;
   box-shadow: 0 12px 30px rgba(36, 31, 26, 0.06);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
 .ticket-top {
@@ -219,6 +193,23 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
+@media (min-width: 540px) {
+  .date-layout {
+    grid-template-columns: 185px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .wheel-stage {
+    width: 185px;
+  }
+
+  .wheel-hub {
+    width: 54px;
+    height: 54px;
+    font-size: 0.88rem;
+  }
+}
+
 @media (min-width: 780px) {
   .date-page {
     padding: 26px 28px 52px;
@@ -233,8 +224,23 @@ a:focus-visible {
     width: 310px;
   }
 
+  .wheel-pointer {
+    top: -10px;
+    border-left-width: 11px;
+    border-right-width: 11px;
+    border-top-width: 20px;
+  }
+
+  .wheel-hub {
+    width: 68px;
+    height: 68px;
+    border-width: 3px;
+    font-size: 0.96rem;
+  }
+
   .ticket-card {
     padding: 32px;
+    gap: 14px;
   }
 
   .primary-btn {

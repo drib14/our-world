@@ -40,36 +40,7 @@ body {
 }
 
 .top-bar {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
   margin-bottom: 14px;
-}
-
-.top-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(30, 27, 24, 0.16);
-  background: rgba(255, 252, 246, 0.88);
-  color: var(--ink);
-  text-decoration: none;
-  font-size: 0.88rem;
-  font-weight: 500;
-  transition: background 0.18s ease, transform 0.14s ease;
-}
-
-.top-btn:hover {
-  background: #ffffff;
-  transform: translateY(-1px);
-}
-
-.top-btn svg {
-  width: 15px;
-  height: 15px;
 }
 
 .broadsheet {
@@ -237,15 +208,23 @@ body {
 }
 
 .sidebar-column {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .news-box {
-  padding: 16px;
+  padding: 12px;
   border: 1px solid var(--rule-dark);
   background: var(--paper-tint);
+}
+
+.weather-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 10px;
 }
 
 .box-heading {
@@ -258,13 +237,6 @@ body {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink);
-}
-
-.weather-hero {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
 }
 
 .weather-art {
@@ -396,6 +368,22 @@ a:focus-visible {
   .columns {
     grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
     gap: 28px;
+  }
+
+  .sidebar-column {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .news-box {
+    padding: 16px;
+  }
+
+  .weather-hero {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
   }
 
   .article-column {
