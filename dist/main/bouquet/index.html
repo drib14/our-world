@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f1e7" />
+  <title>Personalized Bouquet · Our World</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png" />
+  <link rel="manifest" href="../../site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="bouquet-page">
+    <header class="top-bar">
+      <a href="../../index.html" class="top-btn">
+        <i data-lucide="arrow-left" aria-hidden="true"></i>
+        <span>Back</span>
+      </a>
+    </header>
+
+    <section class="bouquet-stage">
+      <h1 class="page-title">Fresh Bouquet for Beh</h1>
+
+      <svg
+        id="bouquet-svg"
+        class="bouquet-svg"
+        viewBox="0 0 520 560"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-label="Auto-generated botanical bouquet for beh"
+      >
+        <defs>
+          <radialGradient id="petalSun" cx="50%" cy="80%" r="75%">
+            <stop offset="0%" stop-color="#d97706" />
+            <stop offset="45%" stop-color="#fbbf24" />
+            <stop offset="100%" stop-color="#fef08a" />
+          </radialGradient>
+          <radialGradient id="petalPeony" cx="50%" cy="60%" r="60%">
+            <stop offset="0%" stop-color="#db7093" />
+            <stop offset="55%" stop-color="#f4a6be" />
+            <stop offset="100%" stop-color="#fce7f3" />
+          </radialGradient>
+          <linearGradient id="tulipGrad" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#e05d44" />
+            <stop offset="55%" stop-color="#f4845f" />
+            <stop offset="100%" stop-color="#fbc4ab" />
+          </linearGradient>
+        </defs>
+
+        <ellipse cx="260" cy="532" rx="115" ry="14" fill="rgba(36, 42, 30, 0.08)" />
+        <g id="wrap-back"></g>
+        <g id="stems-layer"></g>
+        <g id="foliage-layer"></g>
+        <g id="flowers-layer"></g>
+        <g id="wrap-front"></g>
+        <g id="ribbon-layer"></g>
+      </svg>
+
+      <p class="bouquet-note" id="bouquet-note" aria-live="polite"></p>
+
+      <button type="button" class="arrange-btn" id="arrange-btn">
+        <i data-lucide="sparkles" aria-hidden="true"></i>
+        <span>Arrange another bouquet</span>
+      </button>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/rita/dist/rita.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chance/chance.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="../shared/generator.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

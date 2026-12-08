@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f1e7" />
+  <title>Daily Sunflower · Our World</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png" />
+  <link rel="manifest" href="../../site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="garden-app" id="garden-app" data-mood="day">
+    <!-- Sky & Atmosphere -->
+    <div class="sky-backdrop" aria-hidden="true">
+      <div class="sky-stars"></div>
+      <div class="sunbeam-wash"></div>
+    </div>
+
+    <!-- Subtle Three.js 3D Depth Pollen Field -->
+    <div class="three-layer" id="three-backdrop" aria-hidden="true"></div>
+
+    <!-- 2D Canvas for Raindrops, Sun Rays & Pollen -->
+    <canvas class="fx-canvas" id="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- Draggable Sun / Moon Orb -->
+    <button
+      type="button"
+      class="celestial-orb"
+      id="celestial-orb"
+      aria-label="Drag to move the light across the sky"
+      title="Drag me across the sky"
+    >
+      <span class="orb-halo"></span>
+      <span class="orb-core"></span>
+    </button>
+
+    <!-- Minimal Top Bar -->
+    <header class="top-bar">
+      <a href="../../index.html" class="back-link">
+        <i data-lucide="arrow-left" aria-hidden="true"></i>
+        <span>Back</span>
+      </a>
+
+      <button
+        type="button"
+        class="mood-toggle"
+        id="mood-toggle"
+        aria-label="Switch between day and night sky"
+        title="Switch day or night"
+      >
+        <i data-lucide="moon" id="mood-icon" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <!-- Center Botanical Stage -->
+    <section class="garden-stage" aria-label="Interactive sunflower stage">
+      <div class="sunflower-3d-frame" id="sunflower-3d-frame">
+        <svg
+          id="sunflower-svg"
+          class="sunflower-svg"
+          viewBox="0 0 600 760"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="Virtual sunflower in a soil bed"
+        >
+          <defs>
+            <linearGradient id="soilTopGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5d3f2c" />
+              <stop offset="45%" stop-color="#452d1f" />
+              <stop offset="100%" stop-color="#2c1c13" />
+            </linearGradient>
+
+            <linearGradient id="soilHydrationGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
+            </linearGradient>
+
+            <linearGradient id="hillBackGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7aa96c" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#4e7d47" stop-opacity="0.58" />
+            </linearGradient>
+
+            <linearGradient id="hillFrontGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#6ea35c" />
+              <stop offset="100%" stop-color="#48753d" />
+            </linearGradient>
+
+            <clipPath id="soilClip">
+              <path d="M 40 590 Q 300 578 560 590 L 560 726 Q 560 744 540 744 L 60 744 Q 40 744 40 726 Z" />
+            </clipPath>
+
+            <linearGradient id="stemMainGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#2f6638" />
+              <stop offset="45%" stop-color="#4d9452" />
+              <stop offset="85%" stop-color="#70b868" />
+              <stop offset="100%" stop-color="#3c7a43" />
+            </linearGradient>
+
+            <linearGradient id="leafBodyGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#79c26d" />
+              <stop offset="55%" stop-color="#4e944c" />
+              <stop offset="100%" stop-color="#316835" />
+            </linearGradient>
+
+            <linearGradient id="cotyledonGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#9ee07c" />
+              <stop offset="100%" stop-color="#599e4b" />
+            </linearGradient>
+
+            <linearGradient id="sepalGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7ec46b" />
+              <stop offset="65%" stop-color="#458242" />
+              <stop offset="100%" stop-color="#2a572c" />
+            </linearGradient>
+
+            <linearGradient id="petalOuterGrad" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#d97706" />
+              <stop offset="22%" stop-color="#f59e0b" />
+              <stop offset="68%" stop-color="#fbbf24" />
+              <stop offset="100%" stop-color="#fef08a" />
+            </linearGradient>
+
+            <linearGradient id="petalMidGrad" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#b45309" />
+              <stop offset="25%" stop-color="#f59e0b" />
+              <stop offset="72%" stop-color="#fcd34d" />
+              <stop offset="100%" stop-color="#fef9c3" />
+            </linearGradient>
+
+            <linearGradient id="petalInnerGrad" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#92400e" />
+              <stop offset="30%" stop-color="#ea580c" />
+              <stop offset="65%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#fde047" />
+            </linearGradient>
+
+            <radialGradient id="diskCoreGrad" cx="46%" cy="42%" r="58%">
+              <stop offset="0%" stop-color="#5c361a" />
+              <stop offset="62%" stop-color="#3b200e" />
+              <stop offset="100%" stop-color="#231206" />
+            </radialGradient>
+
+            <radialGradient id="bloomHaloGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fde047" stop-opacity="0.48" />
+              <stop offset="55%" stop-color="#fbbf24" stop-opacity="0.15" />
+              <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
+            </radialGradient>
+
+            <linearGradient id="seedShellGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#4a3a31" />
+              <stop offset="50%" stop-color="#2e231d" />
+              <stop offset="100%" stop-color="#1c1410" />
+            </linearGradient>
+
+            <linearGradient id="rootGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e7d3b0" />
+              <stop offset="65%" stop-color="#c9ad82" />
+              <stop offset="100%" stop-color="#8c7250" />
+            </linearGradient>
+          </defs>
+
+          <!-- Distant Hills -->
+          <g id="bg-hills" opacity="0.9">
+            <path
+              d="M 10 595 Q 155 562 315 586 Q 465 565 590 595 L 590 618 L 10 618 Z"
+              fill="url(#hillBackGrad)"
+            />
+            <path
+              d="M 28 598 Q 180 574 300 584 Q 445 572 572 598 L 572 616 L 28 616 Z"
+              fill="url(#hillFrontGrad)"
+            />
+          </g>
+
+          <!-- Subterranean Soil Bed -->
+          <g id="soil-layer">
+            <path
+              d="M 40 590 Q 300 578 560 590 L 560 726 Q 560 744 540 744 L 60 744 Q 40 744 40 726 Z"
+              fill="url(#soilTopGrad)"
+            />
+            <g clip-path="url(#soilClip)">
+              <path
+                d="M 35 648 Q 190 638 320 652 Q 460 662 565 644 L 565 750 L 35 750 Z"
+                fill="#29180f"
+                opacity="0.58"
+              />
+              <path
+                d="M 35 696 Q 220 706 380 690 Q 490 682 565 698 L 565 750 L 35 750 Z"
+                fill="#1d1009"
+                opacity="0.65"
+              />
+              <rect
+                id="soil-hydration-overlay"
+                x="40"
+                y="578"
+                width="520"
+                height="168"
+                fill="url(#soilHydrationGrad)"
+                opacity="0.16"
+              />
+              <g id="soil-specks" opacity="0.45"></g>
+              <g id="roots-group"></g>
+              <g id="seed-group" transform="translate(300, 616)"></g>
+            </g>
+            <path
+              d="M 40 590 Q 300 578 560 590 L 560 726 Q 560 744 540 744 L 60 744 Q 40 744 40 726 Z"
+              fill="none"
+              stroke="rgba(255, 244, 224, 0.14)"
+              stroke-width="1.5"
+            />
+          </g>
+
+          <!-- Growing Stem & Foliage -->
+          <g id="stem-group">
+            <path
+              id="stem-shadow-path"
+              d=""
+              fill="none"
+              stroke="rgba(20, 46, 22, 0.25)"
+              stroke-linecap="round"
+            />
+            <path
+              id="stem-main-path"
+              d=""
+              fill="none"
+              stroke="url(#stemMainGrad)"
+              stroke-linecap="round"
+            />
+            <path
+              id="stem-highlight-path"
+              d=""
+              fill="none"
+              stroke="rgba(182, 236, 158, 0.45)"
+              stroke-linecap="round"
+            />
+            <g id="cotyledons-group"></g>
+            <g id="leaves-group"></g>
+          </g>
+
+          <!-- Grass Tufts -->
+          <g id="surface-grass"></g>
+
+          <!-- Flower Head -->
+          <g id="head-group" transform="translate(300, 590)">
+            <circle
+              id="bloom-halo"
+              cx="0"
+              cy="0"
+              r="118"
+              fill="url(#bloomHaloGrad)"
+              opacity="0"
+            />
+            <g id="sepals-back"></g>
+            <g id="petals-outer"></g>
+            <g id="petals-mid"></g>
+            <g id="petals-inner"></g>
+            <g id="disk-group">
+              <circle id="disk-base" cx="0" cy="0" r="0" fill="url(#diskCoreGrad)" />
+              <g id="florets-group"></g>
+            </g>
+            <g id="sepals-front"></g>
+          </g>
+
+          <!-- Click-the-Seed Prompt & Interactive Hit Target -->
+          <g
+            id="seed-prompt"
+            class="seed-prompt"
+            role="button"
+            tabindex="0"
+            aria-label="Click the seed to plant and grow the sunflower"
+          >
+            <circle class="seed-pulse-ring" cx="300" cy="616" r="24" />
+            <text class="seed-prompt-label" x="300" y="534" text-anchor="middle">
+              Click the seed
+            </text>
+            <path
+              class="seed-prompt-arrow"
+              d="M 300 544 L 300 572 M 293 565 L 300 573 L 307 565"
+              fill="none"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="300" cy="616" r="52" fill="transparent" />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Simple Nurturing Actions (Shown softly once planted) -->
+    <footer class="garden-actions is-hidden" id="garden-actions">
+      <button type="button" class="action-btn" id="water-btn">
+        <i data-lucide="droplets" aria-hidden="true"></i>
+        <span>Water</span>
+      </button>
+
+      <button type="button" class="action-btn" id="sun-btn">
+        <i data-lucide="sun" aria-hidden="true"></i>
+        <span>Sunlight</span>
+      </button>
+
+      <button type="button" class="action-btn" id="replay-btn">
+        <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+        <span>Plant again</span>
+      </button>
+    </footer>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

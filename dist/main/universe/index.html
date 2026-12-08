@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>A Universe Named After You · Our World</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png" />
+  <link rel="manifest" href="../../site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="universe-page">
+    <div class="three-sky" id="three-sky" aria-hidden="true"></div>
+    <canvas class="sky-fx" id="sky-fx" aria-hidden="true"></canvas>
+
+    <header class="top-bar">
+      <a href="../../index.html" class="top-btn">
+        <i data-lucide="arrow-left" aria-hidden="true"></i>
+        <span>Back</span>
+      </a>
+
+      <div class="top-actions">
+        <button type="button" class="top-btn" id="new-sky-btn">
+          <i data-lucide="refresh-cw" aria-hidden="true"></i>
+          <span>New sky</span>
+        </button>
+
+        <button type="button" class="top-btn" id="shooting-star-btn">
+          <i data-lucide="sparkles" aria-hidden="true"></i>
+          <span>Shooting star</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="universe-layout">
+      <div class="constellation-stage">
+        <div class="stage-heading">
+          <p class="eyebrow">CELESTIAL MAP · CONSTELLATION BEH</p>
+          <h1>A Universe Named After You</h1>
+          <p class="hint">Tap any star in this sky to see why it belongs to beh.</p>
+        </div>
+
+        <svg
+          id="constellation-svg"
+          class="constellation-svg"
+          viewBox="0 0 640 420"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="Procedurally generated star constellation named after beh"
+        >
+          <g id="orbit-rings" opacity="0.16" stroke="#cbd5e1" fill="none" stroke-dasharray="3 6">
+            <circle cx="320" cy="210" r="115" />
+            <circle cx="320" cy="210" r="185" />
+          </g>
+          <g id="constellation-lines"></g>
+          <g id="constellation-stars"></g>
+        </svg>
+      </div>
+
+      <aside class="star-card" id="star-card" aria-live="polite">
+        <div class="star-meta">
+          <span class="star-code" id="star-code"></span>
+          <span class="star-coords" id="star-coords"></span>
+        </div>
+        <h2 class="star-name" id="star-name"></h2>
+        <p class="star-meaning" id="star-meaning"></p>
+        <div class="star-footer">
+          <span class="dedicated-to">Dedicated to beh by Drib</span>
+          <button type="button" class="next-star-btn" id="next-star-btn">
+            <span>Next star</span>
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/rita/dist/rita.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chance/chance.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="../shared/generator.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

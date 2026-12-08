@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f1e7" />
+  <title>Your Mood, My Message · Our World</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png" />
+  <link rel="manifest" href="../../site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="mood-page">
+    <header class="top-bar">
+      <a href="../../index.html" class="top-btn">
+        <i data-lucide="arrow-left" aria-hidden="true"></i>
+        <span>Back</span>
+      </a>
+    </header>
+
+    <section class="mood-container">
+      <div class="header-block">
+        <h1>How are you feeling, beh?</h1>
+        <p>Tap any mood to generate a fresh message written just for that moment.</p>
+      </div>
+
+      <div class="mood-grid" id="mood-grid" role="group" aria-label="Choose your current mood"></div>
+
+      <article class="message-card" id="message-card" aria-live="polite">
+        <div class="card-top">
+          <span class="selected-mood" id="selected-mood-label"></span>
+          <span class="from-label">From Drib to beh</span>
+        </div>
+
+        <p class="message-body" id="message-body"></p>
+
+        <div class="care-tip" id="care-tip"></div>
+
+        <p class="quote-whisper" id="quote-whisper" hidden></p>
+
+        <div class="card-actions">
+          <button type="button" class="primary-btn" id="next-note-btn">
+            <i data-lucide="refresh-cw" aria-hidden="true"></i>
+            <span>Generate another note</span>
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/rita/dist/rita.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chance/chance.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="../shared/generator.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

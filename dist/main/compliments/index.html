@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f1e7" />
+  <title>Compliment Machine · Our World</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png" />
+  <link rel="manifest" href="../../site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="machine-page">
+    <header class="top-bar">
+      <a href="../../index.html" class="top-btn">
+        <i data-lucide="arrow-left" aria-hidden="true"></i>
+        <span>Back</span>
+      </a>
+    </header>
+
+    <section class="machine-stage">
+      <div class="heading-block">
+        <p class="eyebrow">ENDLESS WAYS TO ADORE BEH</p>
+        <h1>Compliment Combination Machine</h1>
+        <p class="sub">Fresh three-part compliments generated dynamically just for beh.</p>
+      </div>
+
+      <div class="machine-housing">
+        <div class="reels-grid">
+          <div class="reel-col">
+            <span class="reel-label">Notice</span>
+            <div class="reel-window" id="reel-0"></div>
+          </div>
+
+          <div class="reel-col">
+            <span class="reel-label">Effect</span>
+            <div class="reel-window" id="reel-1"></div>
+          </div>
+
+          <div class="reel-col">
+            <span class="reel-label">Note</span>
+            <div class="reel-window" id="reel-2"></div>
+          </div>
+        </div>
+
+        <div class="output-strip" aria-live="polite">
+          <p class="combined-line" id="combined-line"></p>
+        </div>
+
+        <div class="machine-controls">
+          <button type="button" class="spin-btn" id="spin-btn">
+            <i data-lucide="shuffle" aria-hidden="true"></i>
+            <span>Spin combination</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/rita/dist/rita.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chance/chance.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="../shared/generator.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

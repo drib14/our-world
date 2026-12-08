@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f1e7" />
+  <title>Mystery Love Capsule · Our World</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png" />
+  <link rel="manifest" href="../../site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="capsule-page">
+    <header class="top-bar">
+      <a href="../../index.html" class="top-btn">
+        <i data-lucide="arrow-left" aria-hidden="true"></i>
+        <span>Back</span>
+      </a>
+    </header>
+
+    <section class="capsule-layout">
+      <div class="dispenser-col">
+        <div class="heading-block">
+          <h1>Mystery Love Capsule</h1>
+          <p>Turn the knob to pop open a freshly generated surprise for beh.</p>
+        </div>
+
+        <div class="dispenser-wrap">
+          <svg
+            id="dispenser-svg"
+            class="dispenser-svg"
+            viewBox="0 0 280 340"
+            width="250"
+            height="304"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Capsule dispenser jar filled with mystery capsules"
+          >
+            <ellipse cx="140" cy="40" rx="54" ry="12" fill="#a84432" stroke="#2d231b" stroke-width="2" />
+            <rect x="116" y="24" width="48" height="16" rx="6" fill="#c2543f" stroke="#2d231b" stroke-width="2" />
+            <circle cx="140" cy="132" r="92" fill="#fffdf8" stroke="#2d231b" stroke-width="2.2" />
+            <path d="M 78 96 A 74 74 0 0 1 118 58" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="5" stroke-linecap="round" />
+
+            <g id="jar-capsules">
+              <g transform="translate(96,158) rotate(-22)">
+                <rect x="-18" y="-11" width="36" height="22" rx="11" fill="#f3c497" stroke="#2d231b" stroke-width="1.6" />
+                <path d="M 0 -11 L 7 -11 A 11 11 0 0 1 7 11 L 0 11 Z" fill="#fffaf0" stroke="#2d231b" stroke-width="1.4" />
+              </g>
+              <g transform="translate(142,172) rotate(14)">
+                <rect x="-18" y="-11" width="36" height="22" rx="11" fill="#e9b2c1" stroke="#2d231b" stroke-width="1.6" />
+                <path d="M 0 -11 L 7 -11 A 11 11 0 0 1 7 11 L 0 11 Z" fill="#fffaf0" stroke="#2d231b" stroke-width="1.4" />
+              </g>
+              <g transform="translate(184,154) rotate(28)">
+                <rect x="-18" y="-11" width="36" height="22" rx="11" fill="#b7d2b5" stroke="#2d231b" stroke-width="1.6" />
+                <path d="M 0 -11 L 7 -11 A 11 11 0 0 1 7 11 L 0 11 Z" fill="#fffaf0" stroke="#2d231b" stroke-width="1.4" />
+              </g>
+              <g transform="translate(120,130) rotate(35)">
+                <rect x="-18" y="-11" width="36" height="22" rx="11" fill="#f4d478" stroke="#2d231b" stroke-width="1.6" />
+                <path d="M 0 -11 L 7 -11 A 11 11 0 0 1 7 11 L 0 11 Z" fill="#fffaf0" stroke="#2d231b" stroke-width="1.4" />
+              </g>
+              <g transform="translate(166,124) rotate(-18)">
+                <rect x="-18" y="-11" width="36" height="22" rx="11" fill="#c8c1df" stroke="#2d231b" stroke-width="1.6" />
+                <path d="M 0 -11 L 7 -11 A 11 11 0 0 1 7 11 L 0 11 Z" fill="#fffaf0" stroke="#2d231b" stroke-width="1.4" />
+              </g>
+              <g transform="translate(142,96) rotate(8)">
+                <rect x="-18" y="-11" width="36" height="22" rx="11" fill="#e9b2c1" stroke="#2d231b" stroke-width="1.6" />
+                <path d="M 0 -11 L 7 -11 A 11 11 0 0 1 7 11 L 0 11 Z" fill="#fffaf0" stroke="#2d231b" stroke-width="1.4" />
+              </g>
+            </g>
+
+            <path d="M 76 206 L 204 206 L 218 310 Q 218 324 202 324 L 78 324 Q 62 324 62 310 Z" fill="#c2543f" stroke="#2d231b" stroke-width="2.2" />
+            <rect x="108" y="268" width="64" height="44" rx="8" fill="#46281c" stroke="#2d231b" stroke-width="2" />
+
+            <g class="knob-group" id="knob-group" transform="translate(140, 238)">
+              <circle r="19" fill="#f3d69b" stroke="#2d231b" stroke-width="2" />
+              <rect x="-16" y="-4" width="32" height="8" rx="4" fill="#d9b166" stroke="#2d231b" stroke-width="1.5" />
+            </g>
+          </svg>
+
+          <button type="button" class="dispense-btn" id="dispense-btn">
+            <i data-lucide="gift" aria-hidden="true"></i>
+            <span>Open another capsule</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="reveal-col">
+        <article class="capsule-card" id="capsule-card" aria-live="polite">
+          <div class="capsule-visual" id="capsule-visual">
+            <span class="cap-half cap-top" id="cap-top"></span>
+            <span class="cap-half cap-bottom"></span>
+          </div>
+
+          <span class="capsule-type" id="capsule-type"></span>
+          <h2 class="capsule-title" id="capsule-title"></h2>
+          <p class="capsule-text" id="capsule-text"></p>
+        </article>
+
+        <div class="opened-shelf" id="opened-shelf" hidden>
+          <span class="shelf-label">Opened</span>
+          <div class="shelf-dots" id="shelf-dots"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/rita/dist/rita.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chance/chance.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="../shared/generator.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

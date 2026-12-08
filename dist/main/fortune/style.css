@@ -1,0 +1,253 @@
+:root {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --bg: #f6f1e7;
+  --paper: #fffdf8;
+  --ink: #241e18;
+  --ink-muted: #6c6358;
+  --border: #dfd3bf;
+  --slip-ink: #1f3c68;
+  --accent: #a6432c;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Mobile-first base */
+.fortune-page {
+  min-height: 100dvh;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 14px 14px 44px;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-bar {
+  margin-bottom: 10px;
+}
+
+.top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(36, 30, 24, 0.15);
+  background: rgba(255, 253, 248, 0.88);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: background 0.18s ease, transform 0.14s ease;
+}
+
+.top-btn:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.top-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.fortune-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.page-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.55rem, 5vw, 2.2rem);
+}
+
+.page-sub {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+  min-height: 1.4em;
+}
+
+.cookie-btn {
+  border: none;
+  background: transparent;
+  padding: 4px;
+  cursor: pointer;
+  max-width: 100%;
+  transition: transform 0.2s ease;
+}
+
+.cookie-btn svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.cookie-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+
+.cookie-left,
+.cookie-right,
+.peek-slip,
+.cookie-crumbs {
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.cookie-crumbs {
+  opacity: 0;
+}
+
+.cookie-btn.is-cracked .cookie-left {
+  transform: translate(-34px, 8px) rotate(-20deg);
+}
+
+.cookie-btn.is-cracked .cookie-right {
+  transform: translate(34px, 8px) rotate(20deg);
+}
+
+.cookie-btn.is-cracked .peek-slip {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+.cookie-btn.is-cracked .cookie-crumbs {
+  opacity: 1;
+}
+
+.fortune-slip {
+  width: min(500px, 100%);
+  background: var(--paper);
+  border: 1px solid var(--border);
+  padding: 8px;
+  box-shadow: 0 12px 28px rgba(48, 36, 20, 0.08);
+  animation: slipSlide 0.4s ease-out;
+}
+
+.fortune-slip.is-hidden,
+.actions.is-hidden {
+  display: none;
+}
+
+@keyframes slipSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.slip-border {
+  border: 1.5px solid rgba(31, 60, 104, 0.26);
+  padding: 18px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.slip-kicker {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.slip-message {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.08rem, 3.2vw, 1.32rem);
+  line-height: 1.48;
+  color: var(--slip-ink);
+}
+
+.slip-advice {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.slip-meta {
+  padding-top: 10px;
+  border-top: 1px dashed rgba(31, 60, 104, 0.2);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #fdfaf3;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: background 0.18s ease, transform 0.14s ease;
+}
+
+.primary-btn:hover {
+  background: #3a3128;
+  transform: translateY(-1px);
+}
+
+.primary-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (min-width: 640px) {
+  .fortune-page {
+    padding: 26px 28px 52px;
+  }
+
+  .slip-border {
+    padding: 22px 24px 18px;
+  }
+}

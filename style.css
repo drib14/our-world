@@ -42,11 +42,28 @@ body {
   margin-bottom: 24px;
 }
 
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(34, 43, 32, 0.06);
+}
+
 .page-header h1 {
-  margin: 0 0 8px;
+  margin: 0;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(1.85rem, 6vw, 2.5rem);
+  font-size: clamp(1.8rem, 6vw, 2.5rem);
   letter-spacing: -0.02em;
   line-height: 1.15;
 }
