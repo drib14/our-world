@@ -19,47 +19,41 @@
         <i data-lucide="arrow-left" aria-hidden="true"></i>
         <span>Back</span>
       </a>
-
-      <div class="tone-bar" role="group" aria-label="Letter mood">
-        <button type="button" class="tone-btn is-active" data-tone="all">All</button>
-        <button type="button" class="tone-btn" data-tone="sweet">Sweet</button>
-        <button type="button" class="tone-btn" data-tone="playful">Playful</button>
-        <button type="button" class="tone-btn" data-tone="latenight">Late Night</button>
-        <button type="button" class="tone-btn" data-tone="grateful">Grateful</button>
-      </div>
     </header>
 
     <section class="desk-stage">
-      <!-- Closed Envelope State -->
+      <!-- Sealed Envelope -->
       <div class="envelope-wrap" id="envelope-wrap">
         <button
           type="button"
           class="envelope-card"
           id="open-envelope-btn"
-          aria-label="Open love letter from Drib to Shien"
+          aria-label="Open auto-generated love letter from Drib to Shien"
         >
           <span class="envelope-flap"></span>
           <span class="envelope-address">
             <span class="addr-label">TO</span>
-            <span class="addr-name">Shien (beh)</span>
+            <span class="addr-name">Shien</span>
             <span class="addr-sub">From Drib</span>
           </span>
           <span class="wax-seal" aria-hidden="true">
             <span>D ♥ S</span>
           </span>
-          <span class="open-hint">Click the seal to open</span>
+          <span class="open-hint">Tap the seal to read</span>
         </button>
       </div>
 
-      <!-- Open Stationery Letter State -->
+      <!-- Open Letter Sheet -->
       <article class="letter-sheet is-hidden" id="letter-sheet" aria-live="polite">
         <div class="sheet-meta">
-          <span class="sheet-stamp" id="letter-tag">SWEET NOTE</span>
+          <span class="sheet-stamp">DRIB TO SHIEN</span>
           <span class="sheet-date" id="letter-date"></span>
         </div>
 
         <p class="salutation" id="letter-salutation"></p>
         <div class="letter-body" id="letter-body"></div>
+
+        <blockquote class="verse-epigraph" id="verse-epigraph" hidden></blockquote>
 
         <div class="signature-block">
           <p class="closing" id="letter-closing"></p>
@@ -81,7 +75,10 @@
     </section>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/rita/dist/rita.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chance/chance.min.js" defer></script>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="../shared/generator.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

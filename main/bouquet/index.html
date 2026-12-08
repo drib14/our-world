@@ -21,94 +21,57 @@
       </a>
     </header>
 
-    <section class="studio-layout">
-      <div class="bouquet-stage">
-        <svg
-          id="bouquet-svg"
-          class="bouquet-svg"
-          viewBox="0 0 520 560"
-          xmlns="http://www.w3.org/2000/svg"
-          role="img"
-          aria-label="Custom illustrated botanical bouquet for Shien"
-        >
-          <defs>
-            <radialGradient id="petalSun" cx="50%" cy="80%" r="75%">
-              <stop offset="0%" stop-color="#d97706" />
-              <stop offset="45%" stop-color="#fbbf24" />
-              <stop offset="100%" stop-color="#fef08a" />
-            </radialGradient>
-            <radialGradient id="petalPeony" cx="50%" cy="60%" r="60%">
-              <stop offset="0%" stop-color="#db7093" />
-              <stop offset="55%" stop-color="#f4a6be" />
-              <stop offset="100%" stop-color="#fce7f3" />
-            </radialGradient>
-            <linearGradient id="tulipGrad" x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0%" stop-color="#e05d44" />
-              <stop offset="55%" stop-color="#f4845f" />
-              <stop offset="100%" stop-color="#fbc4ab" />
-            </linearGradient>
-          </defs>
+    <section class="bouquet-stage">
+      <h1 class="page-title">Fresh Bouquet for Beh</h1>
 
-          <ellipse cx="260" cy="532" rx="115" ry="14" fill="rgba(36, 42, 30, 0.08)" />
-          <g id="wrap-back"></g>
-          <g id="stems-layer"></g>
-          <g id="foliage-layer"></g>
-          <g id="flowers-layer"></g>
-          <g id="wrap-front"></g>
-          <g id="ribbon-layer"></g>
-        </svg>
+      <svg
+        id="bouquet-svg"
+        class="bouquet-svg"
+        viewBox="0 0 520 560"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-label="Auto-generated botanical bouquet for beh"
+      >
+        <defs>
+          <radialGradient id="petalSun" cx="50%" cy="80%" r="75%">
+            <stop offset="0%" stop-color="#d97706" />
+            <stop offset="45%" stop-color="#fbbf24" />
+            <stop offset="100%" stop-color="#fef08a" />
+          </radialGradient>
+          <radialGradient id="petalPeony" cx="50%" cy="60%" r="60%">
+            <stop offset="0%" stop-color="#db7093" />
+            <stop offset="55%" stop-color="#f4a6be" />
+            <stop offset="100%" stop-color="#fce7f3" />
+          </radialGradient>
+          <linearGradient id="tulipGrad" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#e05d44" />
+            <stop offset="55%" stop-color="#f4845f" />
+            <stop offset="100%" stop-color="#fbc4ab" />
+          </linearGradient>
+        </defs>
 
-        <p class="bouquet-note" id="bouquet-note" aria-live="polite"></p>
-      </div>
+        <ellipse cx="260" cy="532" rx="115" ry="14" fill="rgba(36, 42, 30, 0.08)" />
+        <g id="wrap-back"></g>
+        <g id="stems-layer"></g>
+        <g id="foliage-layer"></g>
+        <g id="flowers-layer"></g>
+        <g id="wrap-front"></g>
+        <g id="ribbon-layer"></g>
+      </svg>
 
-      <aside class="studio-controls" aria-label="Bouquet preferences">
-        <div class="controls-header">
-          <h1>Build Her Bouquet</h1>
-          <p>Pick the blooms and wrap for Shien, or shuffle a new arrangement.</p>
-        </div>
+      <p class="bouquet-note" id="bouquet-note" aria-live="polite"></p>
 
-        <div class="control-group">
-          <span class="group-label">Flowers</span>
-          <div class="flower-chips" id="flower-chips">
-            <button type="button" class="chip is-active" data-flower="sunflower" aria-pressed="true">Sunflowers</button>
-            <button type="button" class="chip is-active" data-flower="peony" aria-pressed="true">Peonies</button>
-            <button type="button" class="chip is-active" data-flower="tulip" aria-pressed="true">Tulips</button>
-            <button type="button" class="chip is-active" data-flower="lavender" aria-pressed="true">Lavender</button>
-            <button type="button" class="chip is-active" data-flower="daisy" aria-pressed="true">Daisies</button>
-          </div>
-        </div>
-
-        <div class="control-group">
-          <span class="group-label">Paper Wrap</span>
-          <div class="wrap-swatches" id="wrap-swatches">
-            <button type="button" class="swatch is-active" data-wrap="kraft" aria-label="Kraft paper">
-              <span style="background:#d9bf9c"></span>
-              Kraft
-            </button>
-            <button type="button" class="swatch" data-wrap="sage" aria-label="Sage linen">
-              <span style="background:#b8cab4"></span>
-              Sage
-            </button>
-            <button type="button" class="swatch" data-wrap="blush" aria-label="Blush paper">
-              <span style="background:#ebd1d4"></span>
-              Blush
-            </button>
-            <button type="button" class="swatch" data-wrap="ink" aria-label="Charcoal linen">
-              <span style="background:#3a4038"></span>
-              Charcoal
-            </button>
-          </div>
-        </div>
-
-        <button type="button" class="arrange-btn" id="arrange-btn">
-          <i data-lucide="sparkles" aria-hidden="true"></i>
-          <span>Arrange a new bouquet</span>
-        </button>
-      </aside>
+      <button type="button" class="arrange-btn" id="arrange-btn">
+        <i data-lucide="sparkles" aria-hidden="true"></i>
+        <span>Arrange another bouquet</span>
+      </button>
     </section>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/rita/dist/rita.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chance/chance.min.js" defer></script>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="../shared/generator.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

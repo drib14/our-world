@@ -1,108 +1,53 @@
 (() => {
   'use strict';
 
-  const EDITIONS = [
-    {
-      deck: 'Independent witnesses confirm she effortlessly brightens every room she walks into, even on ordinary mornings.',
-      articleTitle: 'Why Every Ordinary Day Feels Better With Shien',
-      paragraphs: [
-        'Local observers have long wondered how one person can shift the entire mood of an afternoon just by showing up. After reviewing the evidence—from the way her eyes light up at small surprises to the calm warmth she carries through busy weeks—the conclusion is unanimous.',
-        'It rarely comes from grand gestures. It lives in the quiet details: the way beh listens closely, the laughs that arrive right when they are needed most, and the genuine kindness she shares without expecting anything in return.',
-        'Even on slower days, having Shien in the picture turns plain hours into memories worth keeping. Our editorial desk can confirm her charm remains completely undefeated.'
-      ],
-      weatherNote: 'Gentle morning warmth with stray forehead kisses and zero chance of going unappreciated.',
-      warmth: 'Steady & endless',
-      outlook: 'Extra cuddles tonight',
-      announcement: 'Reminder for today, beh: no matter how busy things feel, I am always proud of you, rooting for you, and right in your corner.'
-    },
-    {
-      deck: 'Breaking reports indicate one smile from Shien continues to reset entire bad moods in under five seconds.',
-      articleTitle: 'Science Still Cannot Explain Her Laugh',
-      paragraphs: [
-        'Researchers studying happiness metrics have once again stumbled upon an unexpected shortcut: hearing Shien laugh over something small. Data collected across countless conversations confirms it has an immediate stabilizing effect on everyone nearby.',
-        'Friends and close sources note that even her tired voice at the end of a long day carries more comfort than most people manage on their best mornings. Simply checking in with beh remains the highest-rated part of the day.',
-        'Analysts advise pacing yourself when she looks up and smiles unexpectedly—full heart recovery may take several minutes.'
-      ],
-      weatherNote: 'Sunny skies centered around your smile, followed by lingering closeness well past dusk.',
-      warmth: 'Above average',
-      outlook: 'Long warm embrace',
-      announcement: 'Beh, whatever is on your plate today, take it one breath at a time. You do not have to carry everything at once—I am here.'
-    },
-    {
-      deck: 'Morning dispatch: beh remains officially unmatched in sweetness, thoughtfulness, and quiet charm.',
-      articleTitle: 'How She Turns Small Moments Into Favorites',
-      paragraphs: [
-        'While most headlines chase dramatic events, today’s front page highlights a quieter phenomenon: Shien turning completely ordinary routines into favorite memories just by being herself.',
-        'Whether it is a late message, a passing joke, or the tiny expressions she makes when focused on something she cares about, nothing around her ever feels dull. Every detail stays memorable.',
-        'Sources close to the author report that even waiting to talk to her at the end of the day feels like something worth looking forward to.'
-      ],
-      weatherNote: 'Soft afternoon breeze carrying sweet thoughts and high probability of hand-holding.',
-      warmth: 'Cozy all day',
-      outlook: 'Soft evening talks',
-      announcement: 'Special bulletin for Shien: drink some water, rest your shoulders, and remember how deeply loved you are today.'
-    },
-    {
-      deck: 'Citywide survey shows thinking of Shien remains the fastest cure for a tiring afternoon.',
-      articleTitle: 'A Closer Look at the Kindest Heart Around',
-      paragraphs: [
-        'In an era where people rush past one another, Shien stands out for how genuinely she cares. Those closest to her note that beh notices when someone is quiet, remembers the little things people mention in passing, and shows up with patience.',
-        'Her warmth is never loud or forced—it simply makes people feel safe enough to breathe and be honest. That kind of gentleness is rare and endlessly appreciated.',
-        'The Daily Gazette formally awards her top honors for making the world feel softer just by existing in it.'
-      ],
-      weatherNote: 'Clear skies of reassurance with heavy pockets of affection rolling in after sunset.',
-      warmth: 'Pure & gentle',
-      outlook: 'Uninterrupted peace',
-      announcement: 'Beh, you deserve every bit of softness you give away so easily. Let me spoil you a little more soon.'
-    },
-    {
-      deck: 'Latest bulletin: Shien spotted looking effortless yet again, causing immediate heart flutters.',
-      articleTitle: 'Still the Best Part of Every Single Day',
-      paragraphs: [
-        'Reporters checking in on long-term happiness trends found no surprises at the top of the list: Shien still holds first place without any serious competition.',
-        'Even on days packed with errands, deadlines, or quiet exhaustion, one message from beh shifts the whole atmosphere. She has a gift for making ordinary life feel lighter and far more meaningful.',
-        'Readers are reminded not to take a single moment with her for granted—especially the quiet ones.'
-      ],
-      weatherNote: 'Warm golden light all afternoon with zero resistance to spontaneous hugs.',
-      warmth: 'High & steady',
-      outlook: 'Sweet goodnight wish',
-      announcement: 'Hey Shien—if today gets noisy, remember you are my favorite place to come back to. Always.'
-    },
-    {
-      deck: 'Special report: beh’s patience, warmth, and cute expressions continue breaking all known records.',
-      articleTitle: 'In Praise of Everything That Makes Her, Her',
-      paragraphs: [
-        'People often ask what makes someone truly unforgettable. According to today’s feature, the answer is simple: all the unscripted, natural pieces of Shien that show up when she is just being herself.',
-        'From the thoughtful questions she asks to the cute way she reacts when teased slightly, every side of beh brings a kind of joy that never gets old.',
-        'As this issue goes to print, admiration levels remain at an all-time high with no slowdown projected for tomorrow.'
-      ],
-      weatherNote: 'Crisp comfort in the air and guaranteed warmth whenever you need to lean on someone.',
-      warmth: 'Full bloom',
-      outlook: 'Smiling before sleep',
-      announcement: 'Official notice from Drib: you are doing better than you think, beh. Take pride in how far you have come.'
-    },
-    {
-      deck: 'Weekend & weekday desk agrees: life is simply warmer whenever Shien is near.',
-      articleTitle: 'Why Loving Her Feels Like the Easiest Thing',
-      paragraphs: [
-        'Some stories take pages to explain, yet this one stays remarkably clear: caring about Shien never feels like work. It arrives naturally in small check-ins, shared laughter, and wanting to see her happy.',
-        'Every time beh shares a thought, a photo, or a tiny piece of her day, it feels like receiving something precious. She makes devotion feel effortless.',
-        'Our forecast team predicts many more shared meals, late-night talks, and silly photos well into the future.'
-      ],
-      weatherNote: 'Gentle sunbeams followed by cozy blankets and unlimited patience.',
-      warmth: 'Safe & bright',
-      outlook: 'Sweet dreams ahead',
-      announcement: 'Dear Shien, thank you for being exactly who you are. No matter what today brings, I choose you every single time.'
-    }
-  ];
+  const DECK_RULES = {
+    start: '$lead beh $effect across every ordinary hour today.',
+    lead: 'Fresh morning reports confirm | Independent sources verify | Today’s front desk notes | Daily dispatches agree',
+    effect: 'continues brightening rooms effortlessly | resets every tired afternoon in seconds | remains undefeated in quiet charm | keeps turning plain moments into favorites',
+  };
 
-  function getLocalDayIndex() {
-    const now = new Date();
-    const utcMidnight = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-    const epochStart = Date.UTC(2026, 0, 1);
-    return Math.max(0, Math.floor((utcMidnight - epochStart) / 86400000));
-  }
+  const TITLE_RULES = {
+    start: '$prefix $subject',
+    prefix: 'Why Every Day Feels Softer With | How Simple Moments Turn Golden Around | Daily Dispatch: In Praise Of | Front Page Review: The Magic Of',
+    subject: 'Beh Nearby | Beh’s Warmth | Beh’s Laugh | Having Beh',
+  };
 
-  function formatTodayDate() {
+  const PARA_1_RULES = {
+    start: '$intro $evidence $result',
+    intro: 'Observers checking in this morning noticed | Recent journals quietly documented | Everyday witnesses could not help noticing | Close sources on the scene confirmed',
+    evidence: 'how effortlessly beh shifts the atmosphere just by showing up. | the way beh listens with patience and lights up at tiny surprises. | how one unscripted smile from beh steadies the entire afternoon. | the calm, genuine care beh brings into even the busiest weeks.',
+    result: 'Across every corner of the day, the consensus remains completely clear. | Not a single critic could find a flaw in the findings. | Even sleepy mornings look warmer once beh is part of them.',
+  };
+
+  const PARA_2_RULES = {
+    start: '$focus $detail $close',
+    focus: 'What stands out most is rarely loud or dramatic. | Happiness metrics continue pointing to the smallest habits. | Those closest to the story emphasize the little things.',
+    detail: 'It lives in the tiny details: the jokes shared over snacks, the thoughtful check-ins, and the warmth beh shares without asking for credit. | It shows up whenever beh gets excited over something sweet, laughs mid-sentence, or stays gentle when things get tiring. | It comes from the effortless grace beh carries through both quiet evenings and hurried days.',
+    close: 'Simply hearing from beh remains the highest-rated highlight of the whole schedule. | No grand gesture has ever outperformed five minutes of her company.',
+  };
+
+  const PARA_3_RULES = {
+    start: '$forecast $closing',
+    forecast: 'Even when an afternoon starts off slow or cloudy, beh turns ordinary hours into memories worth keeping. | Looking ahead, admiration levels show zero sign of dipping anytime soon. | Analysts advise savoring every quiet pause, silly photo, and late-night conversation.',
+    closing: 'Today’s edition proudly awards beh top honors once again.',
+  };
+
+  const WEATHER_RULES = {
+    start: '$breeze paired with $care and $bonus.',
+    breeze: 'Soft morning light | Gentle afternoon breeze | Warm golden air | Cozy twilight calm',
+    care: 'unlimited forehead kisses | steady hand-holding | zero shortage of patience | warm embraces on standby',
+    bonus: 'zero chance of going unappreciated | guaranteed smiles before tonight | extra sweetness all evening',
+  };
+
+  const ANNOUNCEMENT_RULES = {
+    start: '$greeting $reminder $promise',
+    greeting: 'Reminder for today, beh: | Quick bulletin for you, beh: | From my desk to your heart, beh: | Good morning, beh—',
+    reminder: 'no matter how noisy or busy today gets, you are doing better than you think. | take a slow breath, drink some water, and drop your shoulders. | you never have to carry everything alone.',
+    promise: 'I am endlessly proud of you and always right in your corner. | You are deeply loved every single hour, today and tomorrow. | Saving my warmest hug for the moment I get to hold you.',
+  };
+
+  function formatTodayDate(date) {
     try {
       return new Intl.DateTimeFormat('en-US', {
         weekday: 'long',
@@ -110,40 +55,62 @@
         day: 'numeric',
         year: 'numeric',
       })
-        .format(new Date())
+        .format(date)
         .toUpperCase();
     } catch (_) {
       return 'MORNING EDITION';
     }
   }
 
-  function renderDailyEdition() {
-    const dayNumber = getLocalDayIndex();
-    const edition = EDITIONS[dayNumber % EDITIONS.length];
-    const issueStr = String(dayNumber + 1).padStart(2, '0');
+  async function init() {
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
 
-    document.getElementById('edition-issue').textContent = `VOL. I · NO. ${issueStr}`;
-    document.getElementById('edition-date').textContent = formatTodayDate();
-    document.getElementById('edition-deck').textContent = edition.deck;
-    document.getElementById('article-heading').textContent = edition.articleTitle;
-    document.getElementById('weather-note').textContent = edition.weatherNote;
-    document.getElementById('weather-warmth').textContent = edition.warmth;
-    document.getElementById('weather-outlook').textContent = edition.outlook;
-    document.getElementById('announcement-text').textContent = edition.announcement;
+    const { now, daySeed, issueNumber } = window.BehGen.getLocalDayInfo();
+    const rng = window.BehGen.createRng(daySeed);
+
+    document.getElementById('edition-issue').textContent = `VOL. I · NO. ${String(issueNumber).padStart(2, '0')}`;
+    document.getElementById('edition-date').textContent = formatTodayDate(now);
+
+    document.getElementById('edition-deck').textContent = window.BehGen.expandGrammar(DECK_RULES, daySeed + 1);
+    document.getElementById('article-heading').textContent = window.BehGen.expandGrammar(TITLE_RULES, daySeed + 2);
+    document.getElementById('weather-note').textContent = window.BehGen.expandGrammar(WEATHER_RULES, daySeed + 3);
+    document.getElementById('weather-warmth').textContent = rng.pick([
+      'Steady & endless',
+      'Cozy all day',
+      'Pure & gentle',
+      'Warm & golden',
+    ]);
+    document.getElementById('weather-outlook').textContent = rng.pick([
+      'Extra cuddles tonight',
+      'Sweet talks later',
+      'Long warm embrace',
+      'Peaceful evening',
+    ]);
+    document.getElementById('announcement-text').textContent = window.BehGen.expandGrammar(
+      ANNOUNCEMENT_RULES,
+      daySeed + 4
+    );
+
+    const paragraphs = [
+      window.BehGen.expandGrammar(PARA_1_RULES, daySeed + 5),
+      window.BehGen.expandGrammar(PARA_2_RULES, daySeed + 6),
+      window.BehGen.expandGrammar(PARA_3_RULES, daySeed + 7),
+    ];
 
     const bodyEl = document.getElementById('article-body');
     bodyEl.innerHTML = '';
-    edition.paragraphs.forEach((text) => {
+    paragraphs.forEach((txt) => {
       const p = document.createElement('p');
-      p.textContent = text;
+      p.textContent = txt;
       bodyEl.appendChild(p);
     });
-  }
 
-  function init() {
-    renderDailyEdition();
-    if (window.lucide && typeof window.lucide.createIcons === 'function') {
-      window.lucide.createIcons();
+    // Optional live Open-Meteo sky watch update (zero API key)
+    const sky = await window.BehGen.fetchOpenSky();
+    if (sky) {
+      document.getElementById('weather-outlook').textContent = `${sky.label} · ${sky.temp}°C`;
     }
   }
 

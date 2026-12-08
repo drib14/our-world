@@ -22,7 +22,7 @@
     </header>
 
     <section class="fortune-stage">
-      <h1 class="page-title">Daily Fortune for Shien</h1>
+      <h1 class="page-title">Daily Fortune for Beh</h1>
       <p class="page-sub" id="cookie-hint">Tap the cookie to crack open today’s fortune.</p>
 
       <button
@@ -31,7 +31,7 @@
         id="cookie-btn"
         aria-label="Crack open fortune cookie"
       >
-        <svg viewBox="0 0 320 210" width="290" height="190" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 320 210" width="280" height="184" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="cookieLeftGrad" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#f6cc7f" />
@@ -45,15 +45,12 @@
             </linearGradient>
           </defs>
 
-          <!-- Shadow -->
           <ellipse cx="160" cy="178" rx="92" ry="12" fill="rgba(45, 34, 18, 0.1)" />
 
-          <!-- Peek Slip -->
           <g class="peek-slip">
             <rect x="148" y="88" width="76" height="20" rx="2" fill="#fffdf8" stroke="#d9cdb8" stroke-width="1" transform="rotate(-14 148 98)" />
           </g>
 
-          <!-- Left Half -->
           <g class="cookie-left">
             <path
               d="M 162 46 C 102 36 52 84 56 132 C 59 162 96 172 138 148 C 154 139 164 114 162 84 Z"
@@ -70,7 +67,6 @@
             />
           </g>
 
-          <!-- Right Half -->
           <g class="cookie-right">
             <path
               d="M 158 46 C 218 36 268 84 264 132 C 261 162 224 172 182 148 C 166 139 156 114 158 84 Z"
@@ -87,7 +83,6 @@
             />
           </g>
 
-          <!-- Golden crumbs (shown when cracked) -->
           <g class="cookie-crumbs">
             <circle cx="152" cy="148" r="2.8" fill="#d99232" />
             <circle cx="169" cy="156" r="2.2" fill="#e6aa4b" />
@@ -97,11 +92,11 @@
         </svg>
       </button>
 
-      <!-- Paper Fortune Slip -->
       <article class="fortune-slip is-hidden" id="fortune-slip" aria-live="polite">
         <div class="slip-border">
           <span class="slip-kicker" id="fortune-kicker">TODAY’S FORTUNE</span>
           <p class="slip-message" id="fortune-message"></p>
+          <p class="slip-advice" id="fortune-advice" hidden></p>
           <div class="slip-meta">
             <span><strong>Lucky numbers:</strong> <span id="lucky-numbers"></span></span>
             <span><strong>Good omen:</strong> <span id="lucky-omen"></span></span>
@@ -118,7 +113,10 @@
     </section>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/rita/dist/rita.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chance/chance.min.js" defer></script>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="../shared/generator.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

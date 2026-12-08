@@ -14,7 +14,6 @@
 </head>
 <body>
   <div class="gazette-page">
-    <!-- Quiet Top Navigation -->
     <header class="top-bar">
       <a href="../../index.html" class="top-btn">
         <i data-lucide="arrow-left" aria-hidden="true"></i>
@@ -22,9 +21,7 @@
       </a>
     </header>
 
-    <!-- Main Broadsheet Newspaper -->
     <article class="broadsheet" aria-label="The Daily Gazette newspaper">
-      <!-- Masthead -->
       <header class="masthead">
         <div class="masthead-ears">
           <span class="ear-box">DAILY EDITION</span>
@@ -35,31 +32,26 @@
         <div class="dateline">
           <span id="edition-issue">VOL. I · NO. 01</span>
           <span class="dateline-date" id="edition-date">MORNING EDITION</span>
-          <span>PUBLISHED FOR SHIEN</span>
+          <span>PUBLISHED FOR BEH</span>
         </div>
       </header>
 
-      <!-- Main Banner Headline -->
       <section class="lead-banner">
         <p class="kicker">FRONT PAGE EXCLUSIVE</p>
         <h2 class="main-headline">The World's Cutest Girl Exists.</h2>
         <p class="deck" id="edition-deck"></p>
       </section>
 
-      <!-- Editorial Columns -->
       <div class="columns">
-        <!-- Left Column: Featured Article -->
         <section class="article-column" aria-labelledby="article-heading">
           <p class="section-tag">FEATURED REPORT</p>
           <h3 class="article-title" id="article-heading"></h3>
-          <p class="byline">By Drib · Senior Admirer</p>
+          <p class="byline">By Drib · Daily Correspondent</p>
 
           <div class="article-body" id="article-body"></div>
         </section>
 
-        <!-- Right Column: Weather + Special Announcement -->
         <aside class="sidebar-column">
-          <!-- Weather Forecast -->
           <section class="news-box weather-box" aria-labelledby="weather-heading">
             <h3 class="box-heading" id="weather-heading">Daily Weather Forecast</h3>
             <div class="weather-hero">
@@ -96,13 +88,12 @@
                 <dd id="weather-warmth">Steady &amp; endless</dd>
               </div>
               <div>
-                <dt>Outlook</dt>
+                <dt>Sky Watch</dt>
                 <dd id="weather-outlook">Extra cuddles tonight</dd>
               </div>
             </dl>
           </section>
 
-          <!-- Today's Special Announcement -->
           <section class="news-box announcement-box" aria-labelledby="announcement-heading">
             <div class="announcement-stamp">SPECIAL NOTICE</div>
             <h3 class="box-heading" id="announcement-heading">Today’s Special Announcement</h3>
@@ -112,16 +103,18 @@
         </aside>
       </div>
 
-      <!-- Subtle Colophon Footer -->
       <footer class="broadsheet-footer">
-        <span>Updated automatically every morning</span>
+        <span>Auto-generated daily</span>
         <span>·</span>
-        <span>Printed for Shien</span>
+        <span>Printed for beh</span>
       </footer>
     </article>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/rita/dist/rita.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chance/chance.min.js" defer></script>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="../shared/generator.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

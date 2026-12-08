@@ -3,8 +3,9 @@
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
-  const WRAPS = {
-    kraft: {
+  const WRAPS = [
+    {
+      name: 'kraft linen',
       back: '#b99972',
       frontLeft: '#d9bf9c',
       frontRight: '#ccb08a',
@@ -12,7 +13,8 @@
       ribbon: '#a44332',
       ribbonDark: '#7a2e21',
     },
-    sage: {
+    {
+      name: 'sage linen',
       back: '#8ea58a',
       frontLeft: '#c2d3be',
       frontRight: '#b1c4ad',
@@ -20,7 +22,8 @@
       ribbon: '#c98e3a',
       ribbonDark: '#9e6c24',
     },
-    blush: {
+    {
+      name: 'blush paper',
       back: '#cb9fa6',
       frontLeft: '#f0d6da',
       frontRight: '#e3c3c8',
@@ -28,7 +31,8 @@
       ribbon: '#8a3c4b',
       ribbonDark: '#642934',
     },
-    ink: {
+    {
+      name: 'charcoal paper',
       back: '#282d27',
       frontLeft: '#424940',
       frontRight: '#363c35',
@@ -36,14 +40,15 @@
       ribbon: '#d4a041',
       ribbonDark: '#a57929',
     },
-  };
+  ];
 
-  const MEANINGS = {
-    sunflower: 'warmth & devotion',
-    peony: 'soft romance',
-    tulip: 'bright cheer',
-    lavender: 'quiet calm',
-    daisy: 'sweet sincerity',
+  const FLOWER_TYPES = ['sunflower', 'peony', 'tulip', 'lavender', 'daisy'];
+
+  const NOTE_RULES = {
+    start: '$intro wrapped in $wrap for beh — carrying $virtue and $closing.',
+    intro: 'Freshly gathered | Hand-tied today | Picked out gently | Arranged from scratch',
+    virtue: 'warmth | steady devotion | bright afternoon cheer | quiet calm',
+    closing: 'endless affection from Drib | a hug waiting for you | every soft wish for your day',
   };
 
   const dom = {
@@ -55,13 +60,8 @@
     wrapFront: document.getElementById('wrap-front'),
     ribbonLayer: document.getElementById('ribbon-layer'),
     note: document.getElementById('bouquet-note'),
-    chips: document.querySelectorAll('.chip'),
-    swatches: document.querySelectorAll('.swatch'),
     arrangeBtn: document.getElementById('arrange-btn'),
   };
-
-  let activeFlowers = new Set(['sunflower', 'peony', 'tulip', 'lavender', 'daisy']);
-  let activeWrap = 'kraft';
 
   function svgEl(tag, attrs = {}) {
     const el = document.createElementNS(SVG_NS, tag);
@@ -70,9 +70,6 @@
     }
     return el;
   }
-
-  const rand = (min, max) => min + Math.random() * (max - min);
-  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
   function drawSunflower(x, y, scale, rot) {
     const g = svgEl('g', { transform: `translate(${x}, ${y}) rotate(${rot}) scale(${scale})` });
@@ -93,7 +90,15 @@
     }
     g.appendChild(svgEl('circle', { r: '14', fill: '#3f220e' }));
     g.appendChild(svgEl('circle', { r: '9.5', fill: '#5d3417', opacity: '0.7' }));
-    g.appendChild(svgEl('circle', { r: '12', fill: 'none', stroke: '#fbbf24', 'stroke-width': '1.2', 'stroke-dasharray': '2 3' }));
+    g.appendChild(
+      svgEl('circle', {
+        r: '12',
+        fill: 'none',
+        stroke: '#fbbf24',
+        'stroke-width': '1.2',
+        'stroke-dasharray': '2 3',
+      })
+    );
     return g;
   }
 
@@ -231,8 +236,10 @@
   }
 
   function renderBouquet() {
-    const wrap = WRAPS[activeWrap];
-    const flowerPool = Array.from(activeFlowers);
+    const rng = window.BehGen.createRng();
+    const rand = (min, max) => min + rng.float() * (max - min);
+    const wrap = rng.pick(WRAPS);
+    const chosenBlooms = rng.shuffle(FLOWER_TYPES).slice(0, rng.int(3, 5));
 
     dom.wrapBack.innerHTML = '';
     dom.stemsLayer.innerHTML = '';
@@ -241,7 +248,6 @@
     dom.wrapFront.innerHTML = '';
     dom.ribbonLayer.innerHTML = '';
 
-    // Back paper cone
     dom.wrapBack.appendChild(
       svgEl('path', {
         d: 'M 142 238 L 260 198 L 378 238 L 312 456 Q 260 472 208 456 Z',
@@ -252,7 +258,6 @@
       })
     );
 
-    // Foliage sprigs behind flowers
     const foliageSpots = [
       { x: 215, y: 270, rot: -38, len: 130 },
       { x: 305, y: 270, rot: 38, len: 130 },
@@ -267,7 +272,6 @@
       );
     });
 
-    // Balanced bouquet coordinates (back row to front row)
     const slots = [
       { x: 260, y: 150, s: 1.02 },
       { x: 196, y: 174, s: 0.94 },
@@ -281,16 +285,13 @@
       { x: 260, y: 258, s: 1.06 },
     ];
 
-    const usedTypes = new Set();
     slots.forEach((slot, idx) => {
       const x = slot.x + rand(-9, 9);
       const y = slot.y + rand(-8, 8);
       const rot = rand(-18, 18);
       const scale = slot.s * rand(0.92, 1.08);
-      const type = idx < flowerPool.length ? flowerPool[idx] : pick(flowerPool);
-      usedTypes.add(type);
+      const type = idx < chosenBlooms.length ? chosenBlooms[idx] : rng.pick(chosenBlooms);
 
-      // Stem down to tied waist (260, 386)
       const waistX = 260 + rand(-10, 10);
       dom.stemsLayer.appendChild(
         svgEl('path', {
@@ -302,20 +303,13 @@
         })
       );
 
-      if (type === 'sunflower') {
-        dom.flowersLayer.appendChild(drawSunflower(x, y, scale, rot));
-      } else if (type === 'peony') {
-        dom.flowersLayer.appendChild(drawPeony(x, y, scale, rot));
-      } else if (type === 'tulip') {
-        dom.flowersLayer.appendChild(drawTulip(x, y, scale, rot));
-      } else if (type === 'lavender') {
-        dom.flowersLayer.appendChild(drawLavender(x, y, scale, rot));
-      } else {
-        dom.flowersLayer.appendChild(drawDaisy(x, y, scale, rot));
-      }
+      if (type === 'sunflower') dom.flowersLayer.appendChild(drawSunflower(x, y, scale, rot));
+      else if (type === 'peony') dom.flowersLayer.appendChild(drawPeony(x, y, scale, rot));
+      else if (type === 'tulip') dom.flowersLayer.appendChild(drawTulip(x, y, scale, rot));
+      else if (type === 'lavender') dom.flowersLayer.appendChild(drawLavender(x, y, scale, rot));
+      else dom.flowersLayer.appendChild(drawDaisy(x, y, scale, rot));
     });
 
-    // Front paper folds
     dom.wrapFront.appendChild(
       svgEl('path', {
         d: 'M 142 238 L 266 364 L 288 458 L 208 458 Z',
@@ -335,16 +329,8 @@
       })
     );
 
-    // Ribbon wrap + bow + gift tag
     dom.ribbonLayer.appendChild(
-      svgEl('rect', {
-        x: '220',
-        y: '382',
-        width: '80',
-        height: '13',
-        rx: '5',
-        fill: wrap.ribbon,
-      })
+      svgEl('rect', { x: '220', y: '382', width: '80', height: '13', rx: '5', fill: wrap.ribbon })
     );
     dom.ribbonLayer.appendChild(
       svgEl('path', {
@@ -365,17 +351,9 @@
     );
     dom.ribbonLayer.appendChild(svgEl('circle', { cx: '260', cy: '389', r: '6.5', fill: wrap.ribbonDark }));
 
-    // Gift Tag
     const tag = svgEl('g', { transform: 'translate(292, 412) rotate(11)' });
     tag.appendChild(
-      svgEl('line', {
-        x1: '0',
-        y1: '0',
-        x2: '-28',
-        y2: '-18',
-        stroke: '#7c6a55',
-        'stroke-width': '1.2',
-      })
+      svgEl('line', { x1: '0', y1: '0', x2: '-28', y2: '-18', stroke: '#7c6a55', 'stroke-width': '1.2' })
     );
     tag.appendChild(
       svgEl('rect', {
@@ -397,7 +375,7 @@
       'font-size': '10.5',
       fill: '#241f1a',
     });
-    t1.textContent = 'For Shien';
+    t1.textContent = 'For beh';
     const t2 = svgEl('text', {
       x: '38',
       y: '27',
@@ -411,8 +389,10 @@
     tag.appendChild(t2);
     dom.ribbonLayer.appendChild(tag);
 
-    const meanings = Array.from(usedTypes).map((t) => MEANINGS[t]);
-    dom.note.textContent = `Arranged for beh with ${meanings.join(', ')}.`;
+    dom.note.textContent = window.BehGen.expandGrammar({
+      ...NOTE_RULES,
+      wrap: wrap.name,
+    });
   }
 
   function shuffleWithPop() {
@@ -427,34 +407,7 @@
     if (window.lucide && typeof window.lucide.createIcons === 'function') {
       window.lucide.createIcons();
     }
-
-    dom.chips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        const type = chip.dataset.flower;
-        if (activeFlowers.has(type)) {
-          if (activeFlowers.size === 1) return; // keep at least one bloom type
-          activeFlowers.delete(type);
-          chip.classList.remove('is-active');
-          chip.setAttribute('aria-pressed', 'false');
-        } else {
-          activeFlowers.add(type);
-          chip.classList.add('is-active');
-          chip.setAttribute('aria-pressed', 'true');
-        }
-        shuffleWithPop();
-      });
-    });
-
-    dom.swatches.forEach((sw) => {
-      sw.addEventListener('click', () => {
-        activeWrap = sw.dataset.wrap;
-        dom.swatches.forEach((s) => s.classList.toggle('is-active', s === sw));
-        renderBouquet();
-      });
-    });
-
     dom.arrangeBtn.addEventListener('click', shuffleWithPop);
-
     renderBouquet();
   }
 
