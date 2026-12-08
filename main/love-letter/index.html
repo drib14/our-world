@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Love Letter Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="letter-page">
+    <header class="top-bar">
+      <a href="../../index.html" class="top-btn">
+        <i data-lucide="arrow-left" aria-hidden="true"></i>
+        <span>Back</span>
+      </a>
+
+      <div class="tone-bar" role="group" aria-label="Letter mood">
+        <button type="button" class="tone-btn is-active" data-tone="all">All</button>
+        <button type="button" class="tone-btn" data-tone="sweet">Sweet</button>
+        <button type="button" class="tone-btn" data-tone="playful">Playful</button>
+        <button type="button" class="tone-btn" data-tone="latenight">Late Night</button>
+        <button type="button" class="tone-btn" data-tone="grateful">Grateful</button>
+      </div>
+    </header>
+
+    <section class="desk-stage">
+      <!-- Closed Envelope State -->
+      <div class="envelope-wrap" id="envelope-wrap">
+        <button
+          type="button"
+          class="envelope-card"
+          id="open-envelope-btn"
+          aria-label="Open love letter from Drib to Shien"
+        >
+          <span class="envelope-flap"></span>
+          <span class="envelope-address">
+            <span class="addr-label">TO</span>
+            <span class="addr-name">Shien (beh)</span>
+            <span class="addr-sub">From Drib</span>
+          </span>
+          <span class="wax-seal" aria-hidden="true">
+            <span>D ♥ S</span>
+          </span>
+          <span class="open-hint">Click the seal to open</span>
+        </button>
+      </div>
+
+      <!-- Open Stationery Letter State -->
+      <article class="letter-sheet is-hidden" id="letter-sheet" aria-live="polite">
+        <div class="sheet-meta">
+          <span class="sheet-stamp" id="letter-tag">SWEET NOTE</span>
+          <span class="sheet-date" id="letter-date"></span>
+        </div>
+
+        <p class="salutation" id="letter-salutation"></p>
+        <div class="letter-body" id="letter-body"></div>
+
+        <div class="signature-block">
+          <p class="closing" id="letter-closing"></p>
+          <p class="sender">Drib</p>
+        </div>
+
+        <p class="postscript" id="letter-ps"></p>
+
+        <div class="sheet-actions">
+          <button type="button" class="primary-btn" id="new-letter-btn">
+            <i data-lucide="feather" aria-hidden="true"></i>
+            <span>Write another letter</span>
+          </button>
+          <button type="button" class="secondary-btn" id="seal-btn">
+            <span>Seal envelope</span>
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

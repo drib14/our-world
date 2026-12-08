@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Fortune Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="fortune-page">
+    <header class="top-bar">
+      <a href="../../index.html" class="top-btn">
+        <i data-lucide="arrow-left" aria-hidden="true"></i>
+        <span>Back</span>
+      </a>
+    </header>
+
+    <section class="fortune-stage">
+      <h1 class="page-title">Daily Fortune for Shien</h1>
+      <p class="page-sub" id="cookie-hint">Tap the cookie to crack open today’s fortune.</p>
+
+      <button
+        type="button"
+        class="cookie-btn"
+        id="cookie-btn"
+        aria-label="Crack open fortune cookie"
+      >
+        <svg viewBox="0 0 320 210" width="290" height="190" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cookieLeftGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f6cc7f" />
+              <stop offset="65%" stop-color="#df9e42" />
+              <stop offset="100%" stop-color="#bd7824" />
+            </linearGradient>
+            <linearGradient id="cookieRightGrad" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f8d289" />
+              <stop offset="65%" stop-color="#e2a346" />
+              <stop offset="100%" stop-color="#bc7724" />
+            </linearGradient>
+          </defs>
+
+          <!-- Shadow -->
+          <ellipse cx="160" cy="178" rx="92" ry="12" fill="rgba(45, 34, 18, 0.1)" />
+
+          <!-- Peek Slip -->
+          <g class="peek-slip">
+            <rect x="148" y="88" width="76" height="20" rx="2" fill="#fffdf8" stroke="#d9cdb8" stroke-width="1" transform="rotate(-14 148 98)" />
+          </g>
+
+          <!-- Left Half -->
+          <g class="cookie-left">
+            <path
+              d="M 162 46 C 102 36 52 84 56 132 C 59 162 96 172 138 148 C 154 139 164 114 162 84 Z"
+              fill="url(#cookieLeftGrad)"
+              stroke="#9e621c"
+              stroke-width="1.8"
+            />
+            <path
+              d="M 152 68 C 118 66 94 94 94 128"
+              fill="none"
+              stroke="rgba(128, 72, 16, 0.35)"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            />
+          </g>
+
+          <!-- Right Half -->
+          <g class="cookie-right">
+            <path
+              d="M 158 46 C 218 36 268 84 264 132 C 261 162 224 172 182 148 C 166 139 156 114 158 84 Z"
+              fill="url(#cookieRightGrad)"
+              stroke="#9e621c"
+              stroke-width="1.8"
+            />
+            <path
+              d="M 168 68 C 202 66 226 94 226 128"
+              fill="none"
+              stroke="rgba(128, 72, 16, 0.35)"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            />
+          </g>
+
+          <!-- Golden crumbs (shown when cracked) -->
+          <g class="cookie-crumbs">
+            <circle cx="152" cy="148" r="2.8" fill="#d99232" />
+            <circle cx="169" cy="156" r="2.2" fill="#e6aa4b" />
+            <circle cx="144" cy="160" r="1.9" fill="#c27a21" />
+            <circle cx="177" cy="144" r="2.4" fill="#d99232" />
+          </g>
+        </svg>
+      </button>
+
+      <!-- Paper Fortune Slip -->
+      <article class="fortune-slip is-hidden" id="fortune-slip" aria-live="polite">
+        <div class="slip-border">
+          <span class="slip-kicker" id="fortune-kicker">TODAY’S FORTUNE</span>
+          <p class="slip-message" id="fortune-message"></p>
+          <div class="slip-meta">
+            <span><strong>Lucky numbers:</strong> <span id="lucky-numbers"></span></span>
+            <span><strong>Good omen:</strong> <span id="lucky-omen"></span></span>
+          </div>
+        </div>
+      </article>
+
+      <div class="actions is-hidden" id="fortune-actions">
+        <button type="button" class="primary-btn" id="another-btn">
+          <i data-lucide="sparkles" aria-hidden="true"></i>
+          <span>Crack another cookie</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

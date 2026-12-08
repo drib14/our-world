@@ -31,9 +31,9 @@ body {
 
 .page {
   width: 100%;
-  max-width: 920px;
+  max-width: 1040px;
   margin: 0 auto;
-  padding: clamp(40px, 8vh, 84px) clamp(20px, 4vw, 36px) 64px;
+  padding: clamp(40px, 7vh, 76px) clamp(20px, 4vw, 36px) 64px;
 }
 
 .page-header {
@@ -101,6 +101,10 @@ body {
   background: #f5edd9;
   display: grid;
   place-items: center;
+}
+
+.card-thumb.thumb-night {
+  background: #18223a;
 }
 
 .card-body h2 {
