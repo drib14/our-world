@@ -2,7 +2,6 @@
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  /* Warm Morning Sky */
   --sky-top: #dcecf2;
   --sky-mid: #eff4eb;
   --sky-bottom: #fbf2e1;
@@ -53,6 +52,7 @@ body {
   user-select: none;
 }
 
+/* Mobile-first base */
 .garden-app {
   position: relative;
   width: 100%;
@@ -61,7 +61,7 @@ body {
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  padding: clamp(14px, 2.5vh, 24px) clamp(16px, 3vw, 32px);
+  padding: 12px 14px 18px;
   background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 54%, var(--sky-bottom) 100%);
   transition: background 0.9s ease, color 0.5s ease;
   overflow: hidden;
@@ -126,14 +126,13 @@ body {
   height: 100%;
 }
 
-/* Draggable Sun / Moon */
 .celestial-orb {
   position: absolute;
   left: var(--sun-x, 78%);
   top: var(--sun-y, 18%);
   transform: translate(-50%, -50%);
-  width: clamp(50px, 6.5vw, 68px);
-  height: clamp(50px, 6.5vw, 68px);
+  width: clamp(48px, 8vw, 68px);
+  height: clamp(48px, 8vw, 68px);
   padding: 0;
   border: none;
   border-radius: 50%;
@@ -171,7 +170,6 @@ body {
   transform: scale(1.4);
 }
 
-/* Minimal Top Bar */
 .top-bar {
   position: relative;
   z-index: 10;
@@ -187,6 +185,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  min-height: 44px;
   border: 1px solid var(--btn-border);
   background: var(--btn-bg);
   color: var(--ink);
@@ -194,19 +193,19 @@ body {
   border-radius: 999px;
   text-decoration: none;
   font-family: inherit;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;
   transition: background 0.2s ease, transform 0.15s ease;
 }
 
 .back-link {
-  padding: 7px 14px 7px 11px;
+  padding: 8px 15px 8px 12px;
 }
 
 .mood-toggle {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   justify-content: center;
   padding: 0;
 }
@@ -223,7 +222,6 @@ body {
   height: 15px;
 }
 
-/* Center Botanical Stage */
 .garden-stage {
   position: relative;
   z-index: 4;
@@ -246,9 +244,9 @@ body {
 }
 
 .sunflower-svg {
-  height: min(72dvh, 660px);
+  height: min(64dvh, 520px);
   width: auto;
-  max-width: min(94vw, 540px);
+  max-width: 94vw;
   overflow: visible;
   filter: drop-shadow(0 16px 28px rgba(30, 38, 22, 0.12));
 }
@@ -261,7 +259,6 @@ body {
   transition: opacity 0.6s ease;
 }
 
-/* Click-the-Seed Prompt */
 .seed-prompt {
   cursor: pointer;
   transition: opacity 0.45s ease;
@@ -317,7 +314,6 @@ body {
   }
 }
 
-/* Simple Bottom Actions */
 .garden-actions {
   position: relative;
   z-index: 10;
@@ -325,7 +321,7 @@ body {
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
@@ -338,15 +334,16 @@ body {
 .action-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
+  min-height: 44px;
   border: 1px solid var(--btn-border);
   background: var(--btn-bg);
   color: var(--ink);
   box-shadow: var(--btn-shadow);
   font-family: inherit;
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 500;
-  padding: 9px 16px;
+  padding: 8px 14px;
   border-radius: 999px;
   cursor: pointer;
   transition: background 0.2s ease, transform 0.14s ease;
@@ -362,8 +359,8 @@ body {
 }
 
 .action-btn svg {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   opacity: 0.82;
 }
 
@@ -374,14 +371,23 @@ a:focus-visible,
   outline-offset: 3px;
 }
 
-@media (max-width: 640px) {
+@media (min-width: 640px) {
+  .garden-app {
+    padding: 20px 28px 24px;
+  }
+
   .sunflower-svg {
-    height: min(68dvh, 520px);
+    height: min(72dvh, 660px);
+    max-width: 540px;
+  }
+
+  .garden-actions {
+    gap: 10px;
   }
 
   .action-btn {
-    font-size: 0.84rem;
-    padding: 8px 14px;
+    font-size: 0.88rem;
+    padding: 9px 16px;
   }
 }
 

@@ -26,32 +26,35 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
+/* Mobile-first base */
 .machine-page {
   min-height: 100dvh;
   max-width: 960px;
   margin: 0 auto;
-  padding: clamp(16px, 3vw, 28px) clamp(16px, 3vw, 28px) 48px;
+  padding: 14px 14px 44px;
   display: flex;
   flex-direction: column;
 }
 
 .top-bar {
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .top-btn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 7px 14px;
+  min-height: 44px;
+  padding: 8px 16px;
   border-radius: 999px;
   border: 1px solid rgba(36, 31, 26, 0.15);
   background: rgba(255, 253, 248, 0.88);
   color: var(--ink);
   text-decoration: none;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   font-weight: 500;
   transition: background 0.18s ease, transform 0.14s ease;
 }
@@ -71,7 +74,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 22px;
+  gap: 18px;
 }
 
 .heading-block {
@@ -80,7 +83,7 @@ body {
 
 .eyebrow {
   margin: 0 0 6px;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   color: var(--accent);
@@ -90,41 +93,41 @@ body {
   margin: 0 0 6px;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(1.65rem, 4vw, 2.25rem);
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
 }
 
 .sub {
   margin: 0;
   color: var(--ink-muted);
-  font-size: 0.94rem;
+  font-size: 0.92rem;
 }
 
 .machine-housing {
   background: var(--housing);
   border: 1.5px solid var(--border);
-  border-radius: 20px;
-  padding: clamp(18px, 3.5vw, 30px);
+  border-radius: 18px;
+  padding: 16px;
   box-shadow: 0 14px 36px rgba(48, 36, 20, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 
 .reels-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: 1fr;
+  gap: 12px;
 }
 
 .reel-col {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 9px;
+  gap: 6px;
 }
 
 .reel-label {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -133,71 +136,39 @@ body {
 
 .reel-window {
   width: 100%;
-  min-height: 118px;
+  min-height: 76px;
   background: var(--surface);
   border: 1.5px solid #cbbba0;
   border-radius: 12px;
-  padding: 14px;
+  padding: 12px 14px;
   display: grid;
   place-items: center;
   text-align: center;
   font-family: var(--font-display);
-  font-size: 1.04rem;
+  font-size: 1rem;
   line-height: 1.42;
   color: var(--ink);
   box-shadow: inset 0 4px 10px rgba(36, 31, 26, 0.05);
-  transition: border-color 0.2s ease, transform 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
 .reel-window.is-spinning {
-  opacity: 0.75;
+  opacity: 0.72;
   transform: scale(0.985);
-}
-
-.reel-window.is-locked {
-  border-color: var(--accent);
-  background: #fffaf2;
-}
-
-.hold-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--ink-muted);
-  font-family: inherit;
-  font-size: 0.78rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.16s ease;
-}
-
-.hold-btn svg {
-  width: 13px;
-  height: 13px;
-}
-
-.hold-btn.is-held {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fffaf5;
 }
 
 .output-strip {
   background: var(--surface);
   border: 1px dashed #c8b89d;
   border-radius: 12px;
-  padding: 16px 20px;
+  padding: 16px;
   text-align: center;
 }
 
 .combined-line {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.1rem, 2.5vw, 1.32rem);
+  font-size: clamp(1.06rem, 3vw, 1.32rem);
   line-height: 1.5;
   color: var(--ink);
 }
@@ -210,7 +181,10 @@ body {
 .spin-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 9px;
+  width: 100%;
+  min-height: 46px;
   padding: 12px 24px;
   border-radius: 999px;
   border: 1px solid var(--ink);
@@ -244,12 +218,27 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
-@media (max-width: 720px) {
+@media (min-width: 720px) {
+  .machine-page {
+    padding: 26px 28px 52px;
+  }
+
+  .machine-housing {
+    padding: 28px;
+    gap: 20px;
+  }
+
   .reels-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
   }
 
   .reel-window {
-    min-height: 78px;
+    min-height: 118px;
+    font-size: 1.04rem;
+  }
+
+  .spin-btn {
+    width: auto;
   }
 }

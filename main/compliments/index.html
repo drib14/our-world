@@ -23,9 +23,9 @@
 
     <section class="machine-stage">
       <div class="heading-block">
-        <p class="eyebrow">1,000 WAYS TO ADORE SHIEN</p>
+        <p class="eyebrow">ENDLESS WAYS TO ADORE BEH</p>
         <h1>Compliment Combination Machine</h1>
-        <p class="sub">Spin the three reels—or hold a piece you like and spin the rest.</p>
+        <p class="sub">Fresh three-part compliments generated dynamically just for beh.</p>
       </div>
 
       <div class="machine-housing">
@@ -33,28 +33,16 @@
           <div class="reel-col">
             <span class="reel-label">Notice</span>
             <div class="reel-window" id="reel-0"></div>
-            <button type="button" class="hold-btn" data-reel="0" aria-pressed="false">
-              <i data-lucide="lock-open" aria-hidden="true"></i>
-              <span>Hold</span>
-            </button>
           </div>
 
           <div class="reel-col">
             <span class="reel-label">Effect</span>
             <div class="reel-window" id="reel-1"></div>
-            <button type="button" class="hold-btn" data-reel="1" aria-pressed="false">
-              <i data-lucide="lock-open" aria-hidden="true"></i>
-              <span>Hold</span>
-            </button>
           </div>
 
           <div class="reel-col">
             <span class="reel-label">Note</span>
             <div class="reel-window" id="reel-2"></div>
-            <button type="button" class="hold-btn" data-reel="2" aria-pressed="false">
-              <i data-lucide="lock-open" aria-hidden="true"></i>
-              <span>Hold</span>
-            </button>
           </div>
         </div>
 
@@ -65,14 +53,17 @@
         <div class="machine-controls">
           <button type="button" class="spin-btn" id="spin-btn">
             <i data-lucide="shuffle" aria-hidden="true"></i>
-            <span>Spin Combination</span>
+            <span>Spin combination</span>
           </button>
         </div>
       </div>
     </section>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/rita/dist/rita.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chance/chance.min.js" defer></script>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="../shared/generator.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

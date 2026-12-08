@@ -19,14 +19,6 @@
         <i data-lucide="arrow-left" aria-hidden="true"></i>
         <span>Back</span>
       </a>
-
-      <div class="filter-bar" role="group" aria-label="Date vibe">
-        <button type="button" class="filter-btn is-active" data-cat="all">All</button>
-        <button type="button" class="filter-btn" data-cat="outdoors">Outdoors</button>
-        <button type="button" class="filter-btn" data-cat="cozy">Cozy</button>
-        <button type="button" class="filter-btn" data-cat="sweet">Sweet &amp; Food</button>
-        <button type="button" class="filter-btn" data-cat="playful">Playful</button>
-      </div>
     </header>
 
     <section class="date-layout">
@@ -51,8 +43,8 @@
 
       <article class="ticket-card" aria-live="polite">
         <div class="ticket-top">
-          <span class="ticket-label" id="date-category">OUTDOORS</span>
-          <span class="ticket-pair">DRIB &amp; SHIEN</span>
+          <span class="ticket-label" id="date-category">DATE IDEA</span>
+          <span class="ticket-pair">DRIB &amp; BEH</span>
         </div>
 
         <p class="ticket-idea" id="date-idea"></p>
@@ -68,7 +60,10 @@
     </section>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/rita/dist/rita.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chance/chance.min.js" defer></script>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="../shared/generator.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

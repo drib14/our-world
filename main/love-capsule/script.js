@@ -1,66 +1,59 @@
 (() => {
   'use strict';
 
-  const CAPSULES = [
+  const CAPSULE_ARCHETYPES = [
     {
       color: '#e9b2c1',
       type: 'Love Coupon',
-      title: 'Unlimited Forehead Kisses',
-      text: 'Redeemable by Shien anytime—zero expiration date, zero limits, delivered immediately by Drib.',
+      titleRules: {
+        start: '$qty $reward',
+        qty: 'Unlimited | One Free | Anytime | Priority',
+        reward: 'Forehead Kisses | Shoulder Massage | Craving Delivery | Movie Pick Veto | Tight Bear Hug',
+      },
+      textRules: {
+        start: 'Redeemable by beh $timing — $note.',
+        timing: 'anytime you want | whenever today feels long | right away on your signal',
+        note: 'zero expiry and zero excuses, delivered promptly by Drib | no questions asked, beh | valid forever with interest',
+      },
     },
     {
       color: '#f4d478',
       type: 'Sweet Promise',
-      title: 'Always On Your Team',
-      text: 'No matter how loud or messy a day gets, beh, I promise to listen first, hold your hand, and stand right beside you.',
+      titleRules: {
+        start: '$prefix $theme',
+        prefix: 'Always | Steady | Quietly | Forever',
+        theme: 'On Your Team | Holding Your Hand | Cheering For You | Waiting With Warmth',
+      },
+      textRules: {
+        start: 'No matter $situation, beh, I promise $vow.',
+        situation: 'how busy the week gets | how tired your heart feels | what tomorrow brings',
+        vow: 'to listen first and keep you warm | to stay in your corner through every high and low | to keep making ordinary days feel golden together',
+      },
     },
     {
       color: '#b7d2b5',
-      type: 'Love Coupon',
-      title: 'Surprise Craving Run',
-      text: 'Good for one drink, dessert, or midnight snack of your choice—just say the word, Shien.',
-    },
-    {
-      color: '#f3c497',
       type: 'Secret Dare',
-      title: 'One-Emoji Check-In',
-      text: 'Send Drib a single cute emoji right now to claim a spontaneous voice note or extra-sweet compliment.',
+      titleRules: {
+        start: '$kind Dare',
+        kind: 'Tiny Sweet | Cozy Check-In | Selfie | Hug Debt',
+      },
+      textRules: {
+        start: '$prompt right now, beh — $reward.',
+        prompt: 'Send Drib one cute emoji | Text Drib your current snack craving | Drop one goofy selfie whenever you feel like it',
+        reward: 'instant compliment and hug voucher unlocked | bonus affection delivered immediately | redeemable for one extra kiss next meetup',
+      },
     },
     {
       color: '#c8c1df',
       type: 'Gentle Reminder',
-      title: 'You Are Enough, Beh',
-      text: 'You do not have to earn rest or affection by doing more. You are deeply loved simply for being you, Shien.',
-    },
-    {
-      color: '#e9b2c1',
-      type: 'Love Coupon',
-      title: 'Movie Pick Veto Power',
-      text: 'Next movie night, you pick whatever we watch—even if we have already seen it three times, beh.',
-    },
-    {
-      color: '#f4d478',
-      type: 'Little Memory',
-      title: 'My Favorite View',
-      text: 'Truth inside this capsule: watching you get happy over small things will never stop being my favorite sight.',
-    },
-    {
-      color: '#b7d2b5',
-      type: 'Love Coupon',
-      title: 'Five-Minute Shoulder Massage',
-      text: 'Present this capsule whenever your neck or back feels tired after studying or working, Shien.',
-    },
-    {
-      color: '#f3c497',
-      type: 'Sweet Promise',
-      title: 'More Silly Photos Ahead',
-      text: 'I promise we are going to keep filling albums with goofy selfies, sunset walks, and ordinary days turned golden.',
-    },
-    {
-      color: '#c8c1df',
-      type: 'Mystery Note',
-      title: '100% Smitten',
-      text: 'Just in case nobody told you yet today, beh: you are breathtaking, kind-hearted, and endlessly special to me.',
+      titleRules: {
+        start: '$tone For Beh',
+        tone: 'Soft Truth | Quiet Note | Love Check-In | Heart Memo',
+      },
+      textRules: {
+        start: 'Just in case nobody reminded you yet today, beh: $truth.',
+        truth: 'you are deeply cherished without needing to prove a thing | resting is allowed and you are doing wonderfully | you make Drib proud every single day simply by being you',
+      },
     },
   ];
 
@@ -76,9 +69,18 @@
     shelfDots: document.getElementById('shelf-dots'),
   };
 
-  let remainingIndices = CAPSULES.map((_, i) => i);
-  const openedHistory = [];
   let busy = false;
+
+  function buildDynamicCapsule() {
+    const rng = window.BehGen.createRng();
+    const arch = rng.pick(CAPSULE_ARCHETYPES);
+    return {
+      color: arch.color,
+      type: arch.type,
+      title: window.BehGen.expandGrammar(arch.titleRules),
+      text: window.BehGen.expandGrammar(arch.textRules),
+    };
+  }
 
   function showCapsule(item) {
     dom.capTop.style.background = item.color;
@@ -89,9 +91,7 @@
   }
 
   function addHistoryDot(item) {
-    openedHistory.push(item);
     dom.openedShelf.hidden = false;
-
     const dot = document.createElement('button');
     dot.type = 'button';
     dot.className = 'shelf-dot';
@@ -105,13 +105,7 @@
   function dispense() {
     if (busy) return;
     busy = true;
-
-    if (remainingIndices.length === 0) {
-      remainingIndices = CAPSULES.map((_, i) => i);
-    }
-    const pickPos = Math.floor(Math.random() * remainingIndices.length);
-    const chosenIndex = remainingIndices.splice(pickPos, 1)[0];
-    const item = CAPSULES[chosenIndex];
+    const item = buildDynamicCapsule();
 
     dom.dispenserSvg.classList.add('is-shaking');
     dom.capsuleCard.classList.add('is-popping');
@@ -129,6 +123,12 @@
     if (window.lucide && typeof window.lucide.createIcons === 'function') {
       window.lucide.createIcons();
     }
+
+    // Auto-generate and open first mystery capsule on load
+    const first = buildDynamicCapsule();
+    showCapsule(first);
+    addHistoryDot(first);
+
     dom.dispenseBtn.addEventListener('click', dispense);
     dom.dispenserSvg.addEventListener('click', dispense);
   }

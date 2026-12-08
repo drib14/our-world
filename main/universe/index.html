@@ -23,18 +23,25 @@
         <span>Back</span>
       </a>
 
-      <button type="button" class="top-btn" id="shooting-star-btn">
-        <i data-lucide="sparkles" aria-hidden="true"></i>
-        <span>Send a shooting star</span>
-      </button>
+      <div class="top-actions">
+        <button type="button" class="top-btn" id="new-sky-btn">
+          <i data-lucide="refresh-cw" aria-hidden="true"></i>
+          <span>New sky</span>
+        </button>
+
+        <button type="button" class="top-btn" id="shooting-star-btn">
+          <i data-lucide="sparkles" aria-hidden="true"></i>
+          <span>Shooting star</span>
+        </button>
+      </div>
     </header>
 
     <section class="universe-layout">
       <div class="constellation-stage">
         <div class="stage-heading">
-          <p class="eyebrow">CELESTIAL MAP · CONSTELLATION SHIEN</p>
+          <p class="eyebrow">CELESTIAL MAP · CONSTELLATION BEH</p>
           <h1>A Universe Named After You</h1>
-          <p class="hint">Click any star in the constellation to read why it belongs to you, beh.</p>
+          <p class="hint">Tap any star in this sky to see why it belongs to beh.</p>
         </div>
 
         <svg
@@ -43,7 +50,7 @@
           viewBox="0 0 640 420"
           xmlns="http://www.w3.org/2000/svg"
           role="img"
-          aria-label="Interactive star constellation named after Shien"
+          aria-label="Procedurally generated star constellation named after beh"
         >
           <g id="orbit-rings" opacity="0.16" stroke="#cbd5e1" fill="none" stroke-dasharray="3 6">
             <circle cx="320" cy="210" r="115" />
@@ -56,13 +63,13 @@
 
       <aside class="star-card" id="star-card" aria-live="polite">
         <div class="star-meta">
-          <span class="star-code" id="star-code">SHN-01</span>
-          <span class="star-coords" id="star-coords">RA 14h 20m · MAG 1.2</span>
+          <span class="star-code" id="star-code"></span>
+          <span class="star-coords" id="star-coords"></span>
         </div>
         <h2 class="star-name" id="star-name"></h2>
         <p class="star-meaning" id="star-meaning"></p>
         <div class="star-footer">
-          <span class="dedicated-to">Dedicated to Shien by Drib</span>
+          <span class="dedicated-to">Dedicated to beh by Drib</span>
           <button type="button" class="next-star-btn" id="next-star-btn">
             <span>Next star</span>
             <i data-lucide="arrow-right" aria-hidden="true"></i>
@@ -73,7 +80,10 @@
   </main>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/rita/dist/rita.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chance/chance.min.js" defer></script>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="../shared/generator.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

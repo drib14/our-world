@@ -42,7 +42,7 @@
 
   const ANNOUNCEMENT_RULES = {
     start: '$greeting $reminder $promise',
-    greeting: 'Reminder for today, beh: | Quick bulletin for you, beh: | From my desk to your heart, beh: | Good morning, beh—',
+    greeting: 'Reminder for today, beh: | Quick bulletin for you, beh: | From my desk to your heart, beh: | Good morning, beh —',
     reminder: 'no matter how noisy or busy today gets, you are doing better than you think. | take a slow breath, drink some water, and drop your shoulders. | you never have to carry everything alone.',
     promise: 'I am endlessly proud of you and always right in your corner. | You are deeply loved every single hour, today and tomorrow. | Saving my warmest hug for the moment I get to hold you.',
   };

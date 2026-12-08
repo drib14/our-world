@@ -45,7 +45,7 @@
   const FLOWER_TYPES = ['sunflower', 'peony', 'tulip', 'lavender', 'daisy'];
 
   const NOTE_RULES = {
-    start: '$intro wrapped in $wrap for beh — carrying $virtue and $closing.',
+    start: '$intro blooms wrapped in $wrap for beh — carrying $virtue and $closing.',
     intro: 'Freshly gathered | Hand-tied today | Picked out gently | Arranged from scratch',
     virtue: 'warmth | steady devotion | bright afternoon cheer | quiet calm',
     closing: 'endless affection from Drib | a hug waiting for you | every soft wish for your day',

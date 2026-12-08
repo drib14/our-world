@@ -26,32 +26,35 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
+/* Mobile-first base */
 .capsule-page {
   min-height: 100dvh;
   max-width: 980px;
   margin: 0 auto;
-  padding: clamp(16px, 3vw, 28px) clamp(16px, 3vw, 28px) 48px;
+  padding: 14px 14px 44px;
   display: flex;
   flex-direction: column;
 }
 
 .top-bar {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .top-btn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 7px 14px;
+  min-height: 44px;
+  padding: 8px 16px;
   border-radius: 999px;
   border: 1px solid rgba(36, 31, 26, 0.15);
   background: rgba(255, 253, 248, 0.88);
   color: var(--ink);
   text-decoration: none;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   font-weight: 500;
   transition: background 0.18s ease, transform 0.14s ease;
 }
@@ -69,8 +72,8 @@ body {
 .capsule-layout {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(260px, 0.95fr) minmax(0, 1.05fr);
-  gap: clamp(24px, 4vw, 44px);
+  grid-template-columns: 1fr;
+  gap: 24px;
   align-items: center;
 }
 
@@ -79,14 +82,14 @@ body {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .heading-block h1 {
   margin: 0 0 6px;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(1.65rem, 4vw, 2.2rem);
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
 }
 
 .heading-block p {
@@ -105,6 +108,7 @@ body {
 .dispenser-svg {
   max-width: 100%;
   height: auto;
+  cursor: pointer;
   transition: transform 0.15s ease;
 }
 
@@ -130,7 +134,9 @@ body {
 .dispense-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  min-height: 44px;
   padding: 11px 22px;
   border-radius: 999px;
   border: 1px solid var(--ink);
@@ -153,7 +159,6 @@ body {
   height: 16px;
 }
 
-/* Reveal Card */
 .reveal-col {
   display: flex;
   flex-direction: column;
@@ -164,7 +169,7 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: clamp(24px, 4vw, 34px);
+  padding: 22px 20px;
   box-shadow: 0 12px 30px rgba(36, 31, 26, 0.06);
   display: flex;
   flex-direction: column;
@@ -223,14 +228,14 @@ body {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(1.35rem, 3vw, 1.7rem);
+  font-size: clamp(1.3rem, 4vw, 1.7rem);
   line-height: 1.25;
 }
 
 .capsule-text {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 1.08rem;
+  font-size: 1.05rem;
   line-height: 1.65;
   color: var(--ink-muted);
 }
@@ -243,7 +248,7 @@ body {
 }
 
 .shelf-label {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 600;
   color: var(--ink-muted);
   text-transform: uppercase;
@@ -253,12 +258,12 @@ body {
 .shelf-dots {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 8px;
 }
 
 .shelf-dot {
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   border: 1.5px solid var(--ink);
   cursor: pointer;
@@ -266,7 +271,7 @@ body {
 }
 
 .shelf-dot:hover {
-  transform: scale(1.16);
+  transform: scale(1.14);
 }
 
 button:focus-visible,
@@ -275,8 +280,17 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
-@media (max-width: 780px) {
+@media (min-width: 780px) {
+  .capsule-page {
+    padding: 26px 28px 52px;
+  }
+
   .capsule-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(260px, 0.95fr) minmax(0, 1.05fr);
+    gap: 44px;
+  }
+
+  .capsule-card {
+    padding: 32px;
   }
 }

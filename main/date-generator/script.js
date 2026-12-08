@@ -3,90 +3,59 @@
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
-  const DATES = [
+  const DATE_VIBES = [
     {
-      cat: 'outdoors',
       label: 'Outdoors',
-      idea: 'A sunset picnic, strawberry drinks, and taking silly pictures together.',
-      detail: 'Bring a cozy blanket, find an open spot with warm evening light, and save the goofy shots.',
+      rules: {
+        start: '$setting, $treat, and $moment together.',
+        setting: 'A sunset picnic | A slow botanical park stroll | Stargazing on a quiet blanket | Catching an early sunrise walk | An evening lakeside bench sit',
+        treat: 'strawberry drinks | iced lattes | warm pastries | shared milk tea | cold fruit smoothies',
+        moment: 'taking silly pictures | trading favorite songs | holding hands without checking the clock | laughing at cloudy shapes',
+      },
+      detailRules: {
+        start: 'Bring $prop and $extra, beh.',
+        prop: 'a cozy blanket | an extra hoodie | a disposable or phone camera',
+        extra: 'save the goofiest shots at the end | let the evening stretch slowly | take the scenic route back',
+      },
     },
     {
-      cat: 'sweet',
       label: 'Sweet & Food',
-      idea: 'A bakery crawl to share three different pastries and rate them seriously.',
-      detail: 'Half of each croissant or tart each—bonus points for strawberry or matcha finds, beh.',
+      rules: {
+        start: '$activity with $treat, and $moment.',
+        activity: 'A neighborhood bakery crawl | Cooking homemade pasta from scratch | A blind snack taste-test night | A late-night dessert run | A quiet corner cafe date',
+        treat: 'strawberry shortcake | warm croissants | two scoops of ice cream | cinnamon pastries | hot chocolate',
+        moment: 'splitting everything fifty-fifty | rating every bite like strict judges | singing along in the kitchen | letting beh pick the final treat',
+      },
+      detailRules: {
+        start: 'Zero rush today, beh — $extra.',
+        extra: 'taste-testing along the way is mandatory | whoever picks the best bite wins a hug | calories officially do not count on Drib & beh dates',
+      },
     },
     {
-      cat: 'cozy',
       label: 'Cozy',
-      idea: 'A rainy-day blanket fort, warm noodles, and a favorite childhood movie marathon.',
-      detail: 'Phones set aside on silent, extra pillows stacked high, and unlimited cuddles.',
+      rules: {
+        start: '$setting, $treat, and $moment.',
+        setting: 'A rainy-day blanket fort | A quiet bookstore wander | An at-home face mask and spa night | A lazy Sunday living room campout',
+        treat: 'warm ramen bowls | spiced tea | homemade popcorn | freshly baked cookies',
+        moment: 'a favorite movie marathon | reading side by side in comfort | talking until we get sleepy | extra shoulder massages for beh',
+      },
+      detailRules: {
+        start: 'Phones set aside on silent, $extra.',
+        extra: 'extra pillows stacked high, beh | unlimited cuddles included | no plans except resting together',
+      },
     },
     {
-      cat: 'playful',
       label: 'Playful',
-      idea: 'An arcade afternoon where whoever loses the air hockey match buys ice cream.',
-      detail: 'Photo booth strip required at the end—serious poses banned on the last frame.',
-    },
-    {
-      cat: 'outdoors',
-      label: 'Outdoors',
-      idea: 'A slow morning walk at the botanical park with iced coffee in hand.',
-      detail: 'Pick out flowers for each other and look for the quietest shaded bench to talk on.',
-    },
-    {
-      cat: 'sweet',
-      label: 'Sweet & Food',
-      idea: 'Cooking a homemade dinner together from scratch with music playing in the kitchen.',
-      detail: 'Taste-testing along the way is mandatory, even if we make a little mess.',
-    },
-    {
-      cat: 'cozy',
-      label: 'Cozy',
-      idea: 'Bookstore browsing where we each secretly pick one small book or postcard for the other.',
-      detail: 'Read our picks side by side over warm drinks right after.',
-    },
-    {
-      cat: 'playful',
-      label: 'Playful',
-      idea: 'Painting tiny canvases or clay trinkets together without following any tutorials.',
-      detail: 'Swap canvases every ten minutes or gift each other the finished piece, beh.',
-    },
-    {
-      cat: 'outdoors',
-      label: 'Outdoors',
-      idea: 'Stargazing on a quiet evening with warm hoodies, snacks, and a shared playlist.',
-      detail: 'Try spotting Constellation Shien before finding the actual constellations.',
-    },
-    {
-      cat: 'sweet',
-      label: 'Sweet & Food',
-      idea: 'A late-night dessert run just for fries, sundaes, and singing in the car.',
-      detail: 'Zero rush, windows cracked slightly, and taking the scenic way back.',
-    },
-    {
-      cat: 'cozy',
-      label: 'Cozy',
-      idea: 'An at-home spa and skincare night with face masks, tea, and gentle massages.',
-      detail: 'Extra shoulder rub included for Shien after a long week.',
-    },
-    {
-      cat: 'playful',
-      label: 'Playful',
-      idea: 'A mini museum or aquarium visit followed by inventing dramatic backstories for everything we see.',
-      detail: 'Hold hands through the quiet galleries and snap candid shots.',
-    },
-    {
-      cat: 'outdoors',
-      label: 'Outdoors',
-      idea: 'Catching an early morning sunrise with warm pandesal or pastries and sleepy hugs.',
-      detail: 'Worth waking up early just to watch the morning light hit your face, beh.',
-    },
-    {
-      cat: 'sweet',
-      label: 'Sweet & Food',
-      idea: 'A blind taste-test snack night with five favorite treats and five brand-new ones.',
-      detail: 'Score each snack together and crown an official Drib & Shien favorite.',
+      rules: {
+        start: '$activity, $treat, and $moment.',
+        activity: 'An arcade rematch | Painting mini canvases side by side | A mini aquarium or museum wander | A classic photo booth strip hunt',
+        treat: 'berry milkshakes | crispy fries | sweet iced tea | shared sundaes',
+        moment: 'serious poses strictly banned on the last frame | loser buys snacks and gives a long hug | inventing dramatic backstories for everything we see',
+      },
+      detailRules: {
+        start: 'Only one rule, beh: $extra.',
+        extra: 'have fun and do not hold back on silly ideas | collect at least one tiny keepsake from today | smile wide for the photo booth',
+      },
     },
   ];
 
@@ -111,13 +80,11 @@
     dateCategory: document.getElementById('date-category'),
     dateIdea: document.getElementById('date-idea'),
     dateDetail: document.getElementById('date-detail'),
-    filterBtns: document.querySelectorAll('.filter-btn'),
   };
 
-  let currentCat = 'all';
   let currentRotation = 0;
-  let lastIdea = '';
   let spinning = false;
+  let skyNote = '';
 
   function buildWheel() {
     const cx = 160;
@@ -164,46 +131,41 @@
     }
   }
 
-  function pickDateItem(preferFirst = false) {
-    const pool =
-      currentCat === 'all' ? DATES : DATES.filter((d) => d.cat === currentCat);
-    if (preferFirst && pool.length) return pool[0];
-
-    let chosen = pool[Math.floor(Math.random() * pool.length)];
-    if (pool.length > 1) {
-      let guard = 0;
-      while (chosen.idea === lastIdea && guard < 10) {
-        chosen = pool[Math.floor(Math.random() * pool.length)];
-        guard++;
-      }
+  function generateDate(firstLoad = false) {
+    if (firstLoad) {
+      dom.dateCategory.textContent = 'OUTDOORS';
+      dom.dateIdea.textContent = 'A sunset picnic, strawberry drinks, and taking silly pictures together.';
+      dom.dateDetail.textContent = 'Bring a cozy blanket, find warm evening light, and save the goofy shots, beh.';
+      return;
     }
-    return chosen;
-  }
 
-  function showDate(item) {
-    lastIdea = item.idea;
-    dom.dateCategory.textContent = item.label;
-    dom.dateIdea.textContent = item.idea;
-    dom.dateDetail.textContent = item.detail;
+    const rng = window.BehGen.createRng();
+    const vibe = rng.pick(DATE_VIBES);
+    dom.dateCategory.textContent = vibe.label;
+    dom.dateIdea.textContent = window.BehGen.capitalizeFirst(
+      window.BehGen.expandGrammar(vibe.rules)
+    );
+    const detailText = window.BehGen.expandGrammar(vibe.detailRules);
+    dom.dateDetail.textContent = skyNote ? `${detailText} (${skyNote})` : detailText;
   }
 
   function spinForDate() {
     if (spinning) return;
     spinning = true;
-    const extraTurns = 720 + Math.floor(Math.random() * 540);
+    const rng = window.BehGen.createRng();
+    const extraTurns = 720 + rng.int(60, 540);
     currentRotation += extraTurns;
     dom.wheel.style.transform = `rotate(${currentRotation}deg)`;
 
-    const picked = pickDateItem(false);
     setTimeout(() => {
-      showDate(picked);
+      generateDate(false);
       spinning = false;
     }, 850);
   }
 
-  function init() {
+  async function init() {
     buildWheel();
-    showDate(pickDateItem(true));
+    generateDate(true);
 
     if (window.lucide && typeof window.lucide.createIcons === 'function') {
       window.lucide.createIcons();
@@ -212,13 +174,10 @@
     dom.spinBtn.addEventListener('click', spinForDate);
     dom.anotherBtn.addEventListener('click', spinForDate);
 
-    dom.filterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        currentCat = btn.dataset.cat;
-        dom.filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-        spinForDate();
-      });
-    });
+    const sky = await window.BehGen.fetchOpenSky();
+    if (sky) {
+      skyNote = `Today’s sky: ${sky.label.toLowerCase()}, ${sky.temp}°C`;
+    }
   }
 
   if (document.readyState === 'loading') {

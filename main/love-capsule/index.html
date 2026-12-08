@@ -22,11 +22,10 @@
     </header>
 
     <section class="capsule-layout">
-      <!-- Dispenser Jar -->
       <div class="dispenser-col">
         <div class="heading-block">
           <h1>Mystery Love Capsule</h1>
-          <p>Turn the knob to pop open a surprise tucked away for Shien.</p>
+          <p>Turn the knob to pop open a freshly generated surprise for beh.</p>
         </div>
 
         <div class="dispenser-wrap">
@@ -34,21 +33,17 @@
             id="dispenser-svg"
             class="dispenser-svg"
             viewBox="0 0 280 340"
-            width="260"
-            height="316"
+            width="250"
+            height="304"
             xmlns="http://www.w3.org/2000/svg"
             role="img"
             aria-label="Capsule dispenser jar filled with mystery capsules"
           >
-            <!-- Top Lid -->
             <ellipse cx="140" cy="40" rx="54" ry="12" fill="#a84432" stroke="#2d231b" stroke-width="2" />
             <rect x="116" y="24" width="48" height="16" rx="6" fill="#c2543f" stroke="#2d231b" stroke-width="2" />
-
-            <!-- Glass Dome -->
             <circle cx="140" cy="132" r="92" fill="#fffdf8" stroke="#2d231b" stroke-width="2.2" />
             <path d="M 78 96 A 74 74 0 0 1 118 58" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="5" stroke-linecap="round" />
 
-            <!-- Inner Capsules -->
             <g id="jar-capsules">
               <g transform="translate(96,158) rotate(-22)">
                 <rect x="-18" y="-11" width="36" height="22" rx="11" fill="#f3c497" stroke="#2d231b" stroke-width="1.6" />
@@ -76,11 +71,9 @@
               </g>
             </g>
 
-            <!-- Base Pedestal -->
             <path d="M 76 206 L 204 206 L 218 310 Q 218 324 202 324 L 78 324 Q 62 324 62 310 Z" fill="#c2543f" stroke="#2d231b" stroke-width="2.2" />
             <rect x="108" y="268" width="64" height="44" rx="8" fill="#46281c" stroke="#2d231b" stroke-width="2" />
 
-            <!-- Brass Knob -->
             <g class="knob-group" id="knob-group" transform="translate(140, 238)">
               <circle r="19" fill="#f3d69b" stroke="#2d231b" stroke-width="2" />
               <rect x="-16" y="-4" width="32" height="8" rx="4" fill="#d9b166" stroke="#2d231b" stroke-width="1.5" />
@@ -89,12 +82,11 @@
 
           <button type="button" class="dispense-btn" id="dispense-btn">
             <i data-lucide="gift" aria-hidden="true"></i>
-            <span>Open a mystery capsule</span>
+            <span>Open another capsule</span>
           </button>
         </div>
       </div>
 
-      <!-- Revealed Surprise Card -->
       <div class="reveal-col">
         <article class="capsule-card" id="capsule-card" aria-live="polite">
           <div class="capsule-visual" id="capsule-visual">
@@ -102,22 +94,23 @@
             <span class="cap-half cap-bottom"></span>
           </div>
 
-          <span class="capsule-type" id="capsule-type">READY TO OPEN</span>
-          <h2 class="capsule-title" id="capsule-title">Waiting inside the jar</h2>
-          <p class="capsule-text" id="capsule-text">
-            Tap the button to dispense a surprise coupon, promise, or sweet note from Drib to beh.
-          </p>
+          <span class="capsule-type" id="capsule-type"></span>
+          <h2 class="capsule-title" id="capsule-title"></h2>
+          <p class="capsule-text" id="capsule-text"></p>
         </article>
 
         <div class="opened-shelf" id="opened-shelf" hidden>
-          <span class="shelf-label">Opened today</span>
+          <span class="shelf-label">Opened</span>
           <div class="shelf-dots" id="shelf-dots"></div>
         </div>
       </div>
     </section>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/rita/dist/rita.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chance/chance.min.js" defer></script>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="../shared/generator.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>
